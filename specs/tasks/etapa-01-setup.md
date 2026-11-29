@@ -29,7 +29,7 @@
   - **Spec:** 06-testing §1 e §4.
   - **Aceite:** scripts `test`, `test:unit`, `test:integration`, `test:contract`, `test:coverage`, `verify` (= `typecheck && lint && format:check && build && test`; o build vem antes porque o smoke test stdio usa `dist/`); thresholds de cobertura configurados para `src/domain/` (90%) e `src/application/` (80%); `npm run verify` passa.
 
-- [ ] **T1.5 — Configuração de ambiente (`env.ts`)**
+- [x] **T1.5 — Configuração de ambiente (`env.ts`)**
   - **Objetivo:** validar as variáveis de ambiente na inicialização.
   - **Arquivos:** `src/config/env.ts`, `.env.example`, `tests/unit/config/env.test.ts`.
   - **Spec:** 01-architecture §5.
