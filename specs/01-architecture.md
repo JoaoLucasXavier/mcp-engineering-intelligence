@@ -86,7 +86,7 @@ mcp-engineering-intelligence/
 ├── bitbucket-pipelines.yml       # CI Bitbucket
 ├── Dockerfile
 ├── .env.example
-├── package.json · tsconfig.json · eslint.config.js · .prettierrc · vitest.config.ts
+├── package.json · tsconfig.json (+ tsconfig.build.json) · eslint.config.js · .prettierrc · vitest.config.ts
 ├── README.md
 └── LICENSE (MIT)
 ```

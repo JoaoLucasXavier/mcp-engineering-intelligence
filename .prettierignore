@@ -1,0 +1,8 @@
+dist/
+coverage/
+node_modules/
+data/
+package-lock.json
+
+# Hand-written docs/specs: keep compact tables and code blocks as authored.
+*.md

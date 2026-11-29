@@ -17,7 +17,7 @@
   - **Spec:** 01-architecture §4 (nota sobre o SDK MCP).
   - **Aceite:** `"type": "module"`, `"engines": { "node": ">=24" }`; `tsconfig` com `strict`, `noUncheckedIndexedAccess`, `module/moduleResolution: NodeNext`, `outDir: dist`; versão **estável** do SDK MCP verificada no npm e fixada (sem `^`), junto com `zod`, `pino` e `better-sqlite3`; a versão escolhida do SDK está registrada na seção "Versões fixadas" do `AGENTS.md`; `npm run build` gera `dist/index.js`; `npm run typecheck` passa.
 
-- [ ] **T1.3 — ESLint e Prettier**
+- [x] **T1.3 — ESLint e Prettier**
   - **Objetivo:** padronização e guardas de arquitetura automáticos.
   - **Arquivos:** `eslint.config.js`, `.prettierrc`, `.prettierignore`.
   - **Spec:** 01-architecture §1 (regras 1–2), 05-security §5 (`no-console`).
