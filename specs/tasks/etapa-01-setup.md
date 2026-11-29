@@ -41,7 +41,7 @@
   - **Spec:** 06-testing §5.
   - **Aceite:** os três arquivos rodam `npm ci`, `npm run verify` e `npm audit --audit-level=high`; GitHub Actions com `permissions: contents: read` e actions fixadas por SHA (com a versão em comentário); YAML válido (ex.: `npx yaml-lint` ou validador da plataforma); CI verde em pelo menos uma plataforma após o push.
 
-- [ ] **T1.7 — README inicial**
+- [x] **T1.7 — README inicial**
   - **Objetivo:** apresentação mínima enquanto o projeto é construído.
   - **Arquivos:** `README.md`.
   - **Aceite:** nome, descrição em uma frase, status "em desenvolvimento", requisitos (Node 24), comandos `npm ci` / `npm run verify` e link para `specs/00-overview.md`. A versão completa é feita na T10.1.
