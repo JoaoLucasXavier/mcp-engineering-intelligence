@@ -16,14 +16,16 @@ Mapa das specs: `specs/00-overview.md` (escopo) · `01-architecture.md` (camadas
 
 ## Comandos
 
+Gerenciador de pacotes: **pnpm** (versão fixada em `packageManager` no `package.json`; ative com `corepack enable pnpm`). Não use `npm`/`npx` nem gere `package-lock.json`. Para rodar binários locais, use `pnpm exec`.
+
 ```bash
-npm ci                    # instalar
-npm run verify            # typecheck + lint + format:check + build + test (obrigatório antes de concluir tarefa)
-npm run test:unit         # rápido, use durante o desenvolvimento
-npm run test:integration
-npm run test:contract
-npm run lint:fix && npm run format
-npm run db:migrate
+pnpm install              # instalar (no CI: pnpm install --frozen-lockfile)
+pnpm run verify           # typecheck + lint + format:check + build + test (obrigatório antes de concluir tarefa)
+pnpm run test:unit        # rápido, use durante o desenvolvimento
+pnpm run test:integration
+pnpm run test:contract
+pnpm run lint:fix && pnpm run format
+pnpm run db:migrate
 ```
 
 ## Arquitetura: regras não negociáveis
@@ -57,7 +59,7 @@ npm run db:migrate
 
 - [ ] Critérios de aceite da tarefa atendidos.
 - [ ] Testes novos cobrindo o comportamento (incluindo caso de erro).
-- [ ] `npm run verify` passando.
+- [ ] `pnpm run verify` passando.
 - [ ] Spec atualizada se o contrato mudou.
 - [ ] Checkbox `[x]` marcado no arquivo da etapa (e a etapa em `specs/tasks/README.md`, se foi a última).
 
@@ -73,6 +75,7 @@ npm run db:migrate
 | Pacote | Versão | Observação |
 |---|---|---|
 | Node.js | 24 LTS | `.nvmrc` |
+| pnpm | 12.23.0 | Campo `packageManager`; ativado via Corepack |
 | SDK MCP TypeScript | `@modelcontextprotocol/server` 2.4.0 | Linha v2 (pacotes separados), estável desde 2.0.0. Stdio em `@modelcontextprotocol/server/stdio`. Siga **apenas** a documentação v2; não use exemplos de `@modelcontextprotocol/sdk` (v1) |
 | zod | 4.6.7 | O SDK v2 exige `zod@^4.2` |
 | pino | 10.4.0 | Destino stderr |

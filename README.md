@@ -7,12 +7,13 @@ Servidor MCP (stdio) em Node.js + TypeScript que expõe issues, Pull Requests e 
 ## Requisitos
 
 - Node.js 24 LTS (versão em [`.nvmrc`](.nvmrc))
+- pnpm (versão em `packageManager` no [`package.json`](package.json)); ative com `corepack enable pnpm`
 
 ## Comandos
 
 ```bash
-npm ci            # instala as dependências
-npm run verify    # typecheck + lint + format:check + build + testes
+pnpm install --frozen-lockfile   # instala as dependências
+pnpm run verify                  # typecheck + lint + format:check + build + testes
 ```
 
 ## Especificação

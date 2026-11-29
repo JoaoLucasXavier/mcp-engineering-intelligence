@@ -27,7 +27,7 @@ O diretório de `DATABASE_PATH` é criado se não existir.
 
 - Arquivos `src/infrastructure/database/migrations/NNN_descricao.sql`, aplicados em ordem.
 - Versão controlada por `PRAGMA user_version`. Cada migration roda em transação e incrementa a versão.
-- Executadas automaticamente na inicialização do servidor e via `npm run db:migrate`.
+- Executadas automaticamente na inicialização do servidor e via `pnpm run db:migrate`.
 - Migrations aplicadas são **imutáveis**. Toda mudança entra como uma nova migration.
 - O build copia os `.sql` para `dist/` (script `postbuild`).
 

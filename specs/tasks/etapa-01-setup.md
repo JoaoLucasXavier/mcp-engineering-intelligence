@@ -13,9 +13,9 @@
 
 - [x] **T1.2 — package.json, TypeScript e SDK MCP**
   - **Objetivo:** projeto Node ESM com TypeScript strict e dependências principais fixadas.
-  - **Arquivos:** `package.json`, `package-lock.json`, `tsconfig.json`, `src/index.ts` (placeholder que loga "starting" em stderr).
+  - **Arquivos:** `package.json`, `pnpm-lock.yaml`, `tsconfig.json`, `src/index.ts` (placeholder que loga "starting" em stderr).
   - **Spec:** 01-architecture §4 (nota sobre o SDK MCP).
-  - **Aceite:** `"type": "module"`, `"engines": { "node": ">=24" }`; `tsconfig` com `strict`, `noUncheckedIndexedAccess`, `module/moduleResolution: NodeNext`, `outDir: dist`; versão **estável** do SDK MCP verificada no npm e fixada (sem `^`), junto com `zod`, `pino` e `better-sqlite3`; a versão escolhida do SDK está registrada na seção "Versões fixadas" do `AGENTS.md`; `npm run build` gera `dist/index.js`; `npm run typecheck` passa.
+  - **Aceite:** `"type": "module"`, `"engines": { "node": ">=24" }`; `tsconfig` com `strict`, `noUncheckedIndexedAccess`, `module/moduleResolution: NodeNext`, `outDir: dist`; versão **estável** do SDK MCP verificada no npm e fixada (sem `^`), junto com `zod`, `pino` e `better-sqlite3`; a versão escolhida do SDK está registrada na seção "Versões fixadas" do `AGENTS.md`; `pnpm run build` gera `dist/index.js`; `pnpm run typecheck` passa.
 
 - [x] **T1.3 — ESLint e Prettier**
   - **Objetivo:** padronização e guardas de arquitetura automáticos.
@@ -27,7 +27,7 @@
   - **Objetivo:** estrutura de testes em três níveis e um comando único de verificação.
   - **Arquivos:** `vitest.config.ts`, `tests/unit/smoke.test.ts`.
   - **Spec:** 06-testing §1 e §4.
-  - **Aceite:** scripts `test`, `test:unit`, `test:integration`, `test:contract`, `test:coverage`, `verify` (= `typecheck && lint && format:check && build && test`; o build vem antes porque o smoke test stdio usa `dist/`); thresholds de cobertura configurados para `src/domain/` (90%) e `src/application/` (80%); `npm run verify` passa.
+  - **Aceite:** scripts `test`, `test:unit`, `test:integration`, `test:contract`, `test:coverage`, `verify` (= `typecheck && lint && format:check && build && test`; o build vem antes porque o smoke test stdio usa `dist/`); thresholds de cobertura configurados para `src/domain/` (90%) e `src/application/` (80%); `pnpm run verify` passa.
 
 - [x] **T1.5 — Configuração de ambiente (`env.ts`)**
   - **Objetivo:** validar as variáveis de ambiente na inicialização.
@@ -39,9 +39,9 @@
   - **Objetivo:** pipeline idêntico no GitHub Actions, GitLab CI e Bitbucket Pipelines.
   - **Arquivos:** `.github/workflows/ci.yml`, `.gitlab-ci.yml`, `bitbucket-pipelines.yml`.
   - **Spec:** 06-testing §5.
-  - **Aceite:** os três arquivos rodam `npm ci`, `npm run verify` e `npm audit --audit-level=high`; GitHub Actions com `permissions: contents: read` e actions fixadas por SHA (com a versão em comentário); YAML válido (ex.: `npx yaml-lint` ou validador da plataforma); CI verde em pelo menos uma plataforma após o push.
+  - **Aceite:** os três arquivos rodam `pnpm install --frozen-lockfile`, `pnpm run verify` e `pnpm audit --audit-level high`; GitHub Actions com `permissions: contents: read` e actions fixadas por SHA (com a versão em comentário); YAML válido (ex.: `pnpm dlx yaml-lint` ou validador da plataforma); CI verde em pelo menos uma plataforma após o push.
 
 - [x] **T1.7 — README inicial**
   - **Objetivo:** apresentação mínima enquanto o projeto é construído.
   - **Arquivos:** `README.md`.
-  - **Aceite:** nome, descrição em uma frase, status "em desenvolvimento", requisitos (Node 24), comandos `npm ci` / `npm run verify` e link para `specs/00-overview.md`. A versão completa é feita na T10.1.
+  - **Aceite:** nome, descrição em uma frase, status "em desenvolvimento", requisitos (Node 24), comandos `pnpm install --frozen-lockfile` / `pnpm run verify` e link para `specs/00-overview.md`. A versão completa é feita na T10.1.

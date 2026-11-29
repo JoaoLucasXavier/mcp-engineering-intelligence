@@ -25,4 +25,4 @@
 
 - [ ] **T10.6 — Release v1.0.0**
   - **Arquivos:** `CHANGELOG.md`, `package.json` (`version: 1.0.0`).
-  - **Aceite:** todas as etapas `[x]` em `specs/tasks/README.md`; checklist de "Definição de pronto" em 00-overview §6 completo; `npm run verify` verde localmente e no CI; tag `v1.0.0` anotada; release publicado no provedor de hospedagem escolhido com notas do CHANGELOG.
+  - **Aceite:** todas as etapas `[x]` em `specs/tasks/README.md`; checklist de "Definição de pronto" em 00-overview §6 completo; `pnpm run verify` verde localmente e no CI; tag `v1.0.0` anotada; release publicado no provedor de hospedagem escolhido com notas do CHANGELOG.

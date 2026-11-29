@@ -1,5 +1,7 @@
-# Dependencies
+# Dependencies (pnpm; CI keeps its store in .pnpm-store)
 node_modules/
+.pnpm-store/
+package-lock.json
 
 # Build and test output
 dist/
@@ -23,7 +25,7 @@ data/*
 
 # Logs and OS/editor files
 *.log
-npm-debug.log*
+pnpm-debug.log*
 .DS_Store
 Thumbs.db
 .idea/

@@ -1,6 +1,6 @@
 ---
 name: next-task
-description: Implementa a próxima tarefa pendente do plano em specs/tasks/ (ou a tarefa cujo ID foi passado, ex. T4.2), seguindo spec → testes → npm run verify → checkbox. Use quando o usuário pedir para continuar o projeto, fazer a próxima tarefa ou implementar uma tarefa específica.
+description: Implementa a próxima tarefa pendente do plano em specs/tasks/ (ou a tarefa cujo ID foi passado, ex. T4.2), seguindo spec → testes → pnpm run verify → checkbox. Use quando o usuário pedir para continuar o projeto, fazer a próxima tarefa ou implementar uma tarefa específica.
 argument-hint: "[ID da tarefa, ex.: T4.2]"
 ---
 
@@ -21,10 +21,10 @@ Argumento opcional: `$ARGUMENTS` (ID da tarefa). Sem argumento, use a primeira t
 ## 3. Implementar
 1. Escreva os testes dos critérios de aceite (incluindo pelo menos um caso de erro).
 2. Implemente o mínimo para satisfazer os critérios, respeitando as regras de camadas e segurança do `AGENTS.md`.
-3. Rode `npm run test:unit` (ou o nível relevante) durante o desenvolvimento.
+3. Rode `pnpm run test:unit` (ou o nível relevante) durante o desenvolvimento.
 
 ## 4. Verificar
-1. Rode `npm run verify`. Se falhar, corrija e repita. **Não marque a tarefa com verify falhando.** Antes da T1.4, rode os scripts que já existem.
+1. Rode `pnpm run verify`. Se falhar, corrija e repita. **Não marque a tarefa com verify falhando.** Antes da T1.4, rode os scripts que já existem.
 2. Revise o diff contra cada critério de **Aceite**, um por um.
 3. Se o contrato mudou, atualize a spec correspondente.
 

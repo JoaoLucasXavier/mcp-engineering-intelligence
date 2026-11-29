@@ -5,7 +5,7 @@ import tseslint from 'typescript-eslint';
 const layer = (names) => `(^|/)(${names.join('|')})(/|$)`;
 
 export default tseslint.config(
-  { ignores: ['dist/', 'coverage/', 'node_modules/', 'data/'] },
+  { ignores: ['dist/', 'coverage/', 'node_modules/', '.pnpm-store/', 'data/'] },
 
   js.configs.recommended,
   ...tseslint.configs.strictTypeChecked,

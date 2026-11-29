@@ -1,14 +1,19 @@
 image: node:24-bookworm-slim
 
 definitions:
+  caches:
+    pnpm: .pnpm-store
   steps:
     - step: &verify
         name: Verify
-        caches: [node]
+        caches: [pnpm]
         script:
-          - npm ci
-          - npm run verify
-          - npm audit --audit-level=high
+          # pnpm version comes from "packageManager" in package.json.
+          - export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+          - corepack enable pnpm
+          - pnpm install --frozen-lockfile --store-dir .pnpm-store
+          - pnpm run verify
+          - pnpm audit --audit-level high
 
 pipelines:
   pull-requests:

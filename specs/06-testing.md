@@ -11,12 +11,12 @@
 Comandos (`package.json`):
 
 ```
-npm run test              # unit + integration + contract
-npm run test:unit
-npm run test:integration
-npm run test:contract
-npm run test:coverage
-npm run verify            # typecheck && lint && format:check && build && test
+pnpm run test             # unit + integration + contract
+pnpm run test:unit
+pnpm run test:integration
+pnpm run test:contract
+pnpm run test:coverage
+pnpm run verify           # typecheck && lint && format:check && build && test
 ```
 
 **Nenhum teste acessa a rede.** Testes contra APIs reais ficam só no roteiro manual da T7.6.
@@ -47,7 +47,7 @@ Limite configurado no `vitest.config.ts`: **≥ 90% de linhas em `src/domain/`**
 
 ## 5. CI em três plataformas
 
-Toda a lógica fica nos scripts npm. Os arquivos de CI só chamam `npm ci`, `npm run verify` e `npm audit`. Com isso o repositório funciona igual no GitHub, GitLab e Bitbucket.
+Toda a lógica fica nos scripts do `package.json`. Os arquivos de CI só chamam `pnpm install --frozen-lockfile`, `pnpm run verify` e `pnpm audit`. Com isso o repositório funciona igual no GitHub, GitLab e Bitbucket. A versão do pnpm vem do campo `packageManager` do `package.json` (no GitHub, via `pnpm/action-setup`; no GitLab e no Bitbucket, via Corepack, que acompanha o Node 24).
 
 **`.github/workflows/ci.yml`**
 ```yaml
@@ -62,25 +62,31 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4   # fixar por SHA na T1.6
-      - uses: actions/setup-node@v4
-        with: { node-version-file: .nvmrc, cache: npm }
-      - run: npm ci
-      - run: npm run verify
-      - run: npm audit --audit-level=high
+      - uses: actions/checkout@<sha> # vX.Y.Z
+        with: { persist-credentials: false }
+      - uses: pnpm/action-setup@<sha> # vX.Y.Z
+      - uses: actions/setup-node@<sha> # vX.Y.Z
+        with: { node-version-file: .nvmrc, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run verify
+      - run: pnpm audit --audit-level high
 ```
 
 **`.gitlab-ci.yml`**
 ```yaml
 image: node:24-bookworm-slim
+variables:
+  COREPACK_ENABLE_DOWNLOAD_PROMPT: '0'
 cache:
-  key: { files: [package-lock.json] }
-  paths: [.npm/]
+  key: { files: [pnpm-lock.yaml] }
+  paths: [.pnpm-store/]
 verify:
+  before_script:
+    - corepack enable pnpm
   script:
-    - npm ci --cache .npm --prefer-offline
-    - npm run verify
-    - npm audit --audit-level=high
+    - pnpm install --frozen-lockfile --store-dir .pnpm-store
+    - pnpm run verify
+    - pnpm audit --audit-level high
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
@@ -90,14 +96,18 @@ verify:
 ```yaml
 image: node:24-bookworm-slim
 definitions:
+  caches:
+    pnpm: .pnpm-store
   steps:
     - step: &verify
         name: Verify
-        caches: [node]
+        caches: [pnpm]
         script:
-          - npm ci
-          - npm run verify
-          - npm audit --audit-level=high
+          - export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+          - corepack enable pnpm
+          - pnpm install --frozen-lockfile --store-dir .pnpm-store
+          - pnpm run verify
+          - pnpm audit --audit-level high
 pipelines:
   pull-requests:
     '**':
@@ -107,4 +117,4 @@ pipelines:
       - step: *verify
 ```
 
-> `better-sqlite3` é um módulo nativo. As imagens `bookworm-slim` usam binários pré-compilados. Se a instalação falhar no CI, adicionar `python3 make g++` antes do `npm ci`.
+> `better-sqlite3` é um módulo nativo, mas a versão fixada já traz binários pré-compilados (`prebuilds/`) e não tem script de instalação, então funciona com o bloqueio de scripts de build do pnpm. Se uma versão futura precisar compilar, libere o pacote em `pnpm-workspace.yaml` (`allowBuilds`) e adicione `python3 make g++` à imagem.

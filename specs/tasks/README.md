@@ -4,7 +4,7 @@ O desenvolvimento está dividido em **10 etapas**. Cada etapa tem um arquivo pr�
 
 ## Status das etapas
 
-Marque a etapa quando **todas** as tarefas dela estiverem `[x]` e `npm run verify` passar.
+Marque a etapa quando **todas** as tarefas dela estiverem `[x]` e `pnpm run verify` passar.
 
 - [x] [Etapa 01 — Setup do projeto e CI](etapa-01-setup.md)
 - [ ] [Etapa 02 — Domínio e regras de risco](etapa-02-dominio-e-risco.md)
@@ -35,7 +35,7 @@ A ordem foi pensada para que cada etapa entregue algo testável. O domínio vem 
 1. Escolha a **primeira tarefa `[ ]`** da etapa atual. As dependências já precisam estar `[x]`.
 2. Leia a seção de spec indicada. Não implemente nada fora dela.
 3. Implemente com testes, em passos pequenos.
-4. Rode `npm run verify` (antes da T1.4, rode os comandos disponíveis até ali).
+4. Rode `pnpm run verify` (antes da T1.4, rode os comandos disponíveis até ali).
 5. Marque `[x]` na tarefa. Se for a última da etapa, marque também a etapa acima.
 6. Faça um commit com Conventional Commits, citando o ID: `feat(domain): add release risk rules R01-R03 (T2.4)`.
 

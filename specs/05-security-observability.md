@@ -81,5 +81,5 @@ Métricas de chamadas de tool (contagem, duração, taxa de erro) vêm dos logs 
 - [ ] Teste que injeta um token falso no payload e confirma `[REDACTED]` na resposta e nos logs.
 - [ ] Teste de repositório fora da allowlist retorna `REPOSITORY_NOT_ALLOWED`.
 - [ ] Teste com título contendo instrução maliciosa: a resposta mantém o texto como dado, truncado e sanitizado.
-- [ ] `npm audit --audit-level=high` sem vulnerabilidades.
+- [ ] `pnpm audit --audit-level high` sem vulnerabilidades.
 - [ ] `.env` no `.gitignore`; `git log` sem segredos (`gitleaks` opcional, local).

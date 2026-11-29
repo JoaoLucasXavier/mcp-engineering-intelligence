@@ -37,7 +37,7 @@ mcp-engineering-intelligence/
 ├── AGENTS.md                     # Regras para qualquer agente de IA (fonte única)
 ├── CLAUDE.md                     # Importa AGENTS.md + notas específicas do Claude Code
 ├── .claude/
-│   ├── settings.json             # Permissões do harness (bloqueia .env, libera npm scripts)
+│   ├── settings.json             # Permissões do harness (bloqueia .env, libera scripts pnpm)
 │   └── skills/
 │       ├── next-task/SKILL.md    # /next-task: ciclo spec → implementação → verificação → check
 │       └── mcp-tool/SKILL.md     # Padrão de tools/resources/prompts MCP
@@ -135,9 +135,10 @@ O caso de uso recebe um `GatewayRegistry` (mapa `provider → CodeHostGateway`) 
 | Testes | Vitest (+ cobertura v8) | Rápido, ESM nativo. |
 | Qualidade | ESLint (flat config, typescript-eslint) + Prettier | Padrão de mercado. |
 | Build | `tsc` → `dist/` | Sem bundler: menos peças. |
+| Pacotes | **pnpm** (fixado em `packageManager`, via Corepack) | Instalação rápida, lockfile determinístico e `node_modules` estrito, que impede importar dependências não declaradas. |
 | Container | Dockerfile multi-stage | Execução reproduzível (`docker run -i`). Sem docker-compose: stdio não precisa de orquestração. |
 
-**Nota sobre o SDK MCP:** o SDK TypeScript passou por reorganização de pacotes (`@modelcontextprotocol/sdk` na linha v1; pacotes separados `@modelcontextprotocol/server`/`client` na linha mais nova). Na tarefa T1.2, verifique qual é a linha **estável** atual no npm e fixe a versão exata no `package.json`. Registre a escolha em AGENTS.md (seção "Versões fixadas") e no ADR-002. Siga somente a documentação dessa versão e não misture exemplos de APIs diferentes.
+**Nota sobre o SDK MCP:** o SDK TypeScript passou por reorganização de pacotes (`@modelcontextprotocol/sdk` na linha v1; pacotes separados `@modelcontextprotocol/server`/`client` na linha mais nova). Na tarefa T1.2, verifique qual é a linha **estável** atual no registro npm e fixe a versão exata no `package.json`. Registre a escolha em AGENTS.md (seção "Versões fixadas") e no ADR-002. Siga somente a documentação dessa versão e não misture exemplos de APIs diferentes.
 
 ## 5. Configuração (variáveis de ambiente)
 
