@@ -1,0 +1,19 @@
+image: node:24-bookworm-slim
+
+definitions:
+  steps:
+    - step: &verify
+        name: Verify
+        caches: [node]
+        script:
+          - npm ci
+          - npm run verify
+          - npm audit --audit-level=high
+
+pipelines:
+  pull-requests:
+    '**':
+      - step: *verify
+  branches:
+    main:
+      - step: *verify
