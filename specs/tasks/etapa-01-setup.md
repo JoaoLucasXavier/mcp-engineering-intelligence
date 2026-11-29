@@ -23,7 +23,7 @@
   - **Spec:** 01-architecture §1 (regras 1–2), 05-security §5 (`no-console`).
   - **Aceite:** typescript-eslint com regras type-aware; `no-console: error` em `src/`; `@typescript-eslint/no-explicit-any: error`; `no-restricted-imports` impede `src/domain/**` de importar `application|infrastructure|mcp` e `src/application/**` de importar `infrastructure|mcp`; scripts `lint`, `lint:fix`, `format`, `format:check` funcionando.
 
-- [ ] **T1.4 — Vitest e script `verify`**
+- [x] **T1.4 — Vitest e script `verify`**
   - **Objetivo:** estrutura de testes em três níveis e um comando único de verificação.
   - **Arquivos:** `vitest.config.ts`, `tests/unit/smoke.test.ts`.
   - **Spec:** 06-testing §1 e §4.
