@@ -35,7 +35,7 @@
   - **Spec:** 01-architecture §5.
   - **Aceite:** schema Zod com todos os campos e padrões da tabela; `REPOSITORIES` vira uma lista de `{ provider, path }` (o parse do value object fica na T2.2, aqui pode ser um parse simples); exige o token do provedor usado na allowlist; mensagem de erro lista os campos inválidos **sem mostrar valores**; `.env.example` documentado; testes de caso válido, campo ausente e token faltando para o provedor.
 
-- [ ] **T1.6 — CI nas três plataformas**
+- [x] **T1.6 — CI nas três plataformas**
   - **Objetivo:** pipeline idêntico no GitHub Actions, GitLab CI e Bitbucket Pipelines.
   - **Arquivos:** `.github/workflows/ci.yml`, `.gitlab-ci.yml`, `bitbucket-pipelines.yml`.
   - **Spec:** 06-testing §5.
