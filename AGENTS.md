@@ -73,6 +73,8 @@ npm run db:migrate
 | Pacote | Versão | Observação |
 |---|---|---|
 | Node.js | 24 LTS | `.nvmrc` |
-| SDK MCP TypeScript | _preencher na T1.2_ | Siga **apenas** a documentação desta versão |
-| zod | _preencher na T1.2_ | Compatível com o SDK MCP |
-| better-sqlite3 | _preencher na T1.2_ | |
+| SDK MCP TypeScript | `@modelcontextprotocol/server` 2.4.0 | Linha v2 (pacotes separados), estável desde 2.0.0. Stdio em `@modelcontextprotocol/server/stdio`. Siga **apenas** a documentação v2; não use exemplos de `@modelcontextprotocol/sdk` (v1) |
+| zod | 4.6.7 | O SDK v2 exige `zod@^4.2` |
+| pino | 10.4.0 | Destino stderr |
+| better-sqlite3 | 13.2.0 | Tipos em `@types/better-sqlite3` 9.6.0 |
+| TypeScript | 6.0.3 | Não usar 7.x: typescript-eslint aceita apenas `<6.1.0` |

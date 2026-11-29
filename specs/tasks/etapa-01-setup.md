@@ -11,7 +11,7 @@
   - **Arquivos:** `.gitignore`, `.gitattributes`, `.editorconfig`, `.nvmrc` (`24`), `LICENSE` (MIT), `data/.gitkeep`.
   - **Aceite:** `git init -b main` executado; `.gitignore` cobre `node_modules/`, `dist/`, `coverage/`, `data/*` (exceto `.gitkeep`), `.env`, `.env.*` (exceto `.env.example`), `*.db*`, `.claude/settings.local.json`; `.gitattributes` com `* text=auto eol=lf`.
 
-- [ ] **T1.2 — package.json, TypeScript e SDK MCP**
+- [x] **T1.2 — package.json, TypeScript e SDK MCP**
   - **Objetivo:** projeto Node ESM com TypeScript strict e dependências principais fixadas.
   - **Arquivos:** `package.json`, `package-lock.json`, `tsconfig.json`, `src/index.ts` (placeholder que loga "starting" em stderr).
   - **Spec:** 01-architecture §4 (nota sobre o SDK MCP).
