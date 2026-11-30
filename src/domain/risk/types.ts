@@ -31,3 +31,10 @@ export interface RiskThresholds {
   pipelineFailureMin: number;
   openPrGrowthPct: number;
 }
+
+/**
+ * Outcome of a rule that may lack the data it needs. Skipped rules go to
+ * `rulesSkipped` with the reason instead of assuming a default (04-risk-rules §1).
+ */
+export type RuleOutcome =
+  { status: 'evaluated'; findings: RiskFinding[] } | { status: 'skipped'; reason: string };

@@ -32,14 +32,14 @@
   - **Aceite:** cada regra recebe `(pr, thresholds, now)` e retorna `RiskFinding | null`; drafts tratados conforme a spec; `ageDays` calculado com `floor`; os 4 testes obrigatórios por regra (04-risk-rules §6).
   - **Depende de:** T2.1
 
-- [ ] **T2.5 — Regras de repositório (R04, R05, R06)**
+- [x] **T2.5 — Regras de repositório (R04, R05, R06)**
   - **Objetivo:** regras sobre issues, histórico de pipeline e snapshots.
   - **Arquivos:** `src/domain/risk/rules.ts`, `tests/unit/domain/risk/repo-rules.test.ts`.
   - **Spec:** 04-risk-rules §3 (notas de R05 e R06).
   - **Aceite:** R04 com labels case-insensitive; R05 ignora runs `in_progress`/`cancelled` e retorna "skipped" quando há runs insuficientes; R06 retorna "skipped" sem snapshot anterior e respeita o piso de 5 PRs; os 4 testes obrigatórios por regra.
   - **Depende de:** T2.4
 
-- [ ] **T2.6 — Agregador `assessRelease` e diff de snapshots**
+- [x] **T2.6 — Agregador `assessRelease` e diff de snapshots**
   - **Objetivo:** combinar regras em um resultado único e comparar snapshots.
   - **Arquivos:** `src/domain/risk/assess-release.ts`, `src/domain/snapshot.ts`, testes correspondentes.
   - **Spec:** 04-risk-rules §4; 02-mcp-contracts §3.5 e §3.7 (`SnapshotDiff`); 03-data-model §4 (`repository_snapshots`).
