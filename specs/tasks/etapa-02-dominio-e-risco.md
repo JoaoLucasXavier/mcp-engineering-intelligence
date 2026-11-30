@@ -6,7 +6,7 @@
 
 ---
 
-- [ ] **T2.1 — Entidades e erros do domínio**
+- [x] **T2.1 — Entidades e erros do domínio**
   - **Objetivo:** tipos neutros de provedor usados por todas as camadas.
   - **Arquivos:** `src/domain/entities.ts`, `src/domain/errors.ts`.
   - **Spec:** 00-overview §4; 02-mcp-contracts §2 (códigos de erro).
