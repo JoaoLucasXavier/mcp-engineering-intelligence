@@ -6,20 +6,20 @@
 
 ---
 
-- [ ] **T2.1 — Entidades e erros do domínio**
+- [x] **T2.1 — Entidades e erros do domínio**
   - **Objetivo:** tipos neutros de provedor usados por todas as camadas.
   - **Arquivos:** `src/domain/entities.ts`, `src/domain/errors.ts`.
   - **Spec:** 00-overview §4; 02-mcp-contracts §2 (códigos de erro).
   - **Aceite:** tipos `Provider`, `Issue`, `PullRequest`, `PullRequestDetails`, `Review`/`ChecksSummary`, `PipelineRun`, `PipelineStatus`, `PipelineFailure`, `RepositorySnapshot`, `SnapshotDiff`, `Page<T>`; classe `DomainError(code, message, { retryable, hint })` com `code` tipado pelos códigos da spec; sem dependências externas além do TypeScript.
 
-- [ ] **T2.2 — Value object `RepositoryRef` e allowlist**
+- [x] **T2.2 — Value object `RepositoryRef` e allowlist**
   - **Objetivo:** parse e validação de `provider:path` e verificação contra a allowlist.
   - **Arquivos:** `src/domain/repository-ref.ts`, `tests/unit/domain/repository-ref.test.ts`.
   - **Spec:** 02-mcp-contracts §1 (regex do `repository`); 05-security §1.
   - **Aceite:** `parseRepositoryRef("gitlab:group/sub/proj")` funciona; rejeita `..`, espaços, barras duplas e path vazio; `assertAllowed(ref, allowlist)` lança `REPOSITORY_NOT_ALLOWED` com a allowlist no `hint`; comparação case-insensitive para GitHub e Bitbucket e case-sensitive para GitLab (documentar no código o motivo); `env.ts` (T1.5) passa a usar este parse.
   - **Depende de:** T2.1
 
-- [ ] **T2.3 — Sanitização de conteúdo externo**
+- [x] **T2.3 — Sanitização de conteúdo externo**
   - **Objetivo:** função pura que neutraliza texto de terceiros.
   - **Arquivos:** `src/domain/sanitize.ts`, `tests/unit/domain/sanitize.test.ts`.
   - **Spec:** 05-security §3.

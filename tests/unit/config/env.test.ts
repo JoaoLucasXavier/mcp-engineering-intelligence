@@ -83,13 +83,14 @@ describe('loadEnv', () => {
 
   it('rejects malformed allowlist entries without echoing them', () => {
     const { message } = errorOf({
-      REPOSITORIES: 'github:acme/api,svn:foo/bar,github:no-slash',
+      REPOSITORIES: 'github:acme/api,svn:foo/bar,github:no-slash,github:acme/../up',
       GITHUB_TOKEN: SECRET,
     });
 
     expect(message).toMatch(/entry #2/);
     expect(message).toMatch(/entry #3/);
-    expect(message).not.toMatch(/svn|no-slash/);
+    expect(message).toMatch(/entry #4/);
+    expect(message).not.toMatch(/svn|no-slash|\.\./);
   });
 
   it('lists every invalid field by name and never includes values', () => {
