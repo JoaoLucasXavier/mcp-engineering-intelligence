@@ -25,7 +25,7 @@
   - **Spec:** 05-security §3.
   - **Aceite:** remove caracteres de controle e bidi; trunca por tipo (title/description/log) e informa se truncou; redige todos os padrões listados e os valores exatos de segredos recebidos por parâmetro; `extractLogExcerpt(log)` implementa a regra de 02-mcp-contracts §3.4; testes com um payload de prompt injection e um token falso `ghp_…`.
 
-- [ ] **T2.4 — Regras de PR (R01, R02, R03, R07)**
+- [x] **T2.4 — Regras de PR (R01, R02, R03, R07)**
   - **Objetivo:** regras determinísticas aplicáveis a uma Pull Request.
   - **Arquivos:** `src/domain/risk/rules.ts`, `src/domain/risk/types.ts`, `tests/unit/domain/risk/pr-rules.test.ts`.
   - **Spec:** 04-risk-rules §2–3.
