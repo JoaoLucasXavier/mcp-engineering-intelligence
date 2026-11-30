@@ -12,7 +12,7 @@
   - **Spec:** 00-overview §4; 02-mcp-contracts §2 (códigos de erro).
   - **Aceite:** tipos `Provider`, `Issue`, `PullRequest`, `PullRequestDetails`, `Review`/`ChecksSummary`, `PipelineRun`, `PipelineStatus`, `PipelineFailure`, `RepositorySnapshot`, `SnapshotDiff`, `Page<T>`; classe `DomainError(code, message, { retryable, hint })` com `code` tipado pelos códigos da spec; sem dependências externas além do TypeScript.
 
-- [ ] **T2.2 — Value object `RepositoryRef` e allowlist**
+- [x] **T2.2 — Value object `RepositoryRef` e allowlist**
   - **Objetivo:** parse e validação de `provider:path` e verificação contra a allowlist.
   - **Arquivos:** `src/domain/repository-ref.ts`, `tests/unit/domain/repository-ref.test.ts`.
   - **Spec:** 02-mcp-contracts §1 (regex do `repository`); 05-security §1.
