@@ -19,7 +19,7 @@
   - **Aceite:** `parseRepositoryRef("gitlab:group/sub/proj")` funciona; rejeita `..`, espaços, barras duplas e path vazio; `assertAllowed(ref, allowlist)` lança `REPOSITORY_NOT_ALLOWED` com a allowlist no `hint`; comparação case-insensitive para GitHub e Bitbucket e case-sensitive para GitLab (documentar no código o motivo); `env.ts` (T1.5) passa a usar este parse.
   - **Depende de:** T2.1
 
-- [ ] **T2.3 — Sanitização de conteúdo externo**
+- [x] **T2.3 — Sanitização de conteúdo externo**
   - **Objetivo:** função pura que neutraliza texto de terceiros.
   - **Arquivos:** `src/domain/sanitize.ts`, `tests/unit/domain/sanitize.test.ts`.
   - **Spec:** 05-security §3.
