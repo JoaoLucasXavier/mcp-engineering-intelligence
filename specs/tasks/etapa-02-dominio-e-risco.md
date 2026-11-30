@@ -32,7 +32,7 @@
   - **Aceite:** cada regra recebe `(pr, thresholds, now)` e retorna `RiskFinding | null`; drafts tratados conforme a spec; `ageDays` calculado com `floor`; os 4 testes obrigatórios por regra (04-risk-rules §6).
   - **Depende de:** T2.1
 
-- [ ] **T2.5 — Regras de repositório (R04, R05, R06)**
+- [x] **T2.5 — Regras de repositório (R04, R05, R06)**
   - **Objetivo:** regras sobre issues, histórico de pipeline e snapshots.
   - **Arquivos:** `src/domain/risk/rules.ts`, `tests/unit/domain/risk/repo-rules.test.ts`.
   - **Spec:** 04-risk-rules §3 (notas de R05 e R06).
