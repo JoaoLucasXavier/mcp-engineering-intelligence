@@ -1,12 +1,7 @@
 import { z } from 'zod';
-
-const PROVIDERS = ['github', 'gitlab', 'bitbucket'] as const;
-export type Provider = (typeof PROVIDERS)[number];
-
-export interface RepositoryEntry {
-  provider: Provider;
-  path: string;
-}
+import type { Provider } from '../domain/entities.js';
+import { DomainError } from '../domain/errors.js';
+import { parseRepositoryRef, type RepositoryRef } from '../domain/repository-ref.js';
 
 const TOKEN_KEY = {
   github: 'GITHUB_TOKEN',
@@ -22,29 +17,26 @@ const csv = (raw: string): string[] =>
     .map((item) => item.trim())
     .filter((item) => item.length > 0);
 
-// Simple "provider:path" parse. The RepositoryRef value object arrives in T2.2.
-// Messages never echo the entry itself (05-security: no values in config errors).
-const repositories = z.string({ error: 'is required' }).transform((raw, ctx): RepositoryEntry[] => {
+// Each entry goes through the RepositoryRef value object (same rules as the
+// tool parameter). Messages never echo the entry itself (05-security: no
+// values in config errors).
+const repositories = z.string({ error: 'is required' }).transform((raw, ctx): RepositoryRef[] => {
   const entries = csv(raw);
   if (entries.length === 0) {
     ctx.addIssue({ code: 'custom', message: 'must list at least one repository' });
     return z.NEVER;
   }
-  const parsed: RepositoryEntry[] = [];
+  const parsed: RepositoryRef[] = [];
   entries.forEach((entry, index) => {
-    const separator = entry.indexOf(':');
-    const provider = entry.slice(0, separator);
-    const path = entry.slice(separator + 1);
-    const segments = path.split('/');
-    const isProvider = (PROVIDERS as readonly string[]).includes(provider);
-    if (separator <= 0 || !isProvider || segments.length < 2 || segments.some((s) => s === '')) {
+    try {
+      parsed.push(parseRepositoryRef(entry));
+    } catch (error) {
+      if (!(error instanceof DomainError)) throw error;
       ctx.addIssue({
         code: 'custom',
         message: `entry #${String(index + 1)} must be "<github|gitlab|bitbucket>:<owner>/<repo>"`,
       });
-      return;
     }
-    parsed.push({ provider: provider as Provider, path });
   });
   return parsed;
 });
