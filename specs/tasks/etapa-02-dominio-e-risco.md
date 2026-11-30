@@ -39,7 +39,7 @@
   - **Aceite:** R04 com labels case-insensitive; R05 ignora runs `in_progress`/`cancelled` e retorna "skipped" quando há runs insuficientes; R06 retorna "skipped" sem snapshot anterior e respeita o piso de 5 PRs; os 4 testes obrigatórios por regra.
   - **Depende de:** T2.4
 
-- [ ] **T2.6 — Agregador `assessRelease` e diff de snapshots**
+- [x] **T2.6 — Agregador `assessRelease` e diff de snapshots**
   - **Objetivo:** combinar regras em um resultado único e comparar snapshots.
   - **Arquivos:** `src/domain/risk/assess-release.ts`, `src/domain/snapshot.ts`, testes correspondentes.
   - **Spec:** 04-risk-rules §4; 02-mcp-contracts §3.5 e §3.7 (`SnapshotDiff`); 03-data-model §4 (`repository_snapshots`).
