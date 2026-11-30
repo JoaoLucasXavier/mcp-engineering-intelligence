@@ -7,7 +7,7 @@ O desenvolvimento está dividido em **10 etapas**. Cada etapa tem um arquivo pr�
 Marque a etapa quando **todas** as tarefas dela estiverem `[x]` e `pnpm run verify` passar.
 
 - [x] [Etapa 01 — Setup do projeto e CI](etapa-01-setup.md)
-- [ ] [Etapa 02 — Domínio e regras de risco](etapa-02-dominio-e-risco.md)
+- [x] [Etapa 02 — Domínio e regras de risco](etapa-02-dominio-e-risco.md)
 - [ ] [Etapa 03 — Persistência SQLite](etapa-03-sqlite.md)
 - [ ] [Etapa 04 — Cliente HTTP e adapter GitHub](etapa-04-github.md)
 - [ ] [Etapa 05 — Casos de uso](etapa-05-casos-de-uso.md)
