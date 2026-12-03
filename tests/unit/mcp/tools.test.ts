@@ -10,19 +10,31 @@ async function setup() {
   return { ...deps, ...connection };
 }
 
-describe('live read tools', () => {
-  it('lists the four live tools with schemas and read-only annotations', async () => {
+describe('tools', () => {
+  it('lists the seven tools with described schemas and correct annotations', async () => {
     const { client, close } = await setup();
 
     const { tools } = await client.listTools();
 
     expect(tools.map((tool) => tool.name).sort()).toEqual([
+      'analyze_release_readiness',
       'get_pipeline_failure_summary',
       'get_pull_request_details',
+      'get_repository_history',
       'list_pipeline_runs',
       'search_issues',
+      'sync_repository',
     ]);
     for (const tool of tools) {
+      if (tool.name === 'sync_repository') {
+        expect(tool.annotations).toMatchObject({
+          readOnlyHint: false,
+          destructiveHint: false,
+          idempotentHint: true,
+        });
+        expect(tool.description).toMatch(/only writes locally/);
+        continue;
+      }
       expect(tool.annotations).toMatchObject({ readOnlyHint: true, openWorldHint: true });
       expect(tool.outputSchema).toBeDefined();
       expect(tool.description).toMatch(/read-only/i);
@@ -79,6 +91,47 @@ describe('live read tools', () => {
     });
 
     expect(gateway.callsTo('getPipelineFailure')[0]?.arg).toBe('42');
+    await close();
+  });
+});
+
+describe('analysis, sync and history tools', () => {
+  it('maps base_branch, syncs and then reads the history', async () => {
+    const { client, gateway, close } = await setup();
+
+    const analysis = await client.callTool({
+      name: 'analyze_release_readiness',
+      arguments: { provider: 'github', repository: 'acme/api', base_branch: 'release' },
+    });
+    const sync = await client.callTool({
+      name: 'sync_repository',
+      arguments: { provider: 'github', repository: 'acme/api' },
+    });
+    const history = await client.callTool({
+      name: 'get_repository_history',
+      arguments: { provider: 'github', repository: 'acme/api', from_date: '2026-11-01' },
+    });
+
+    expect(analysis.structuredContent).toMatchObject({ data: { baseBranch: 'release' } });
+    expect(gateway.callsTo('listPullRequests')[0]?.arg).toMatchObject({ targetBranch: 'release' });
+    expect(sync.structuredContent).toMatchObject({ data: { status: 'success', snapshotId: 1 } });
+    expect(history.structuredContent).toMatchObject({
+      data: { snapshots: [{ openIssues: 0 }], diff: null },
+      metadata: { source: 'local', stale: false },
+    });
+    await close();
+  });
+
+  it('returns NO_LOCAL_DATA before any sync', async () => {
+    const { client, close } = await setup();
+
+    const result = await client.callTool({
+      name: 'get_repository_history',
+      arguments: { provider: 'github', repository: 'acme/api' },
+    });
+
+    expect(result.isError).toBe(true);
+    expect(result.structuredContent).toMatchObject({ error: { code: 'NO_LOCAL_DATA' } });
     await close();
   });
 });

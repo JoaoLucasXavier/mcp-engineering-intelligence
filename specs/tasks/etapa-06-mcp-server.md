@@ -29,7 +29,7 @@
   - **Aceite:** `inputSchema` e `outputSchema` exatamente conforme a spec, com `.describe()` em todos os campos; `annotations` corretas; descrição diz quando usar e que é read-only; handler com no máximo ~20 linhas (validar → caso de uso → `ok`/`fail`).
   - **Depende de:** T6.2
 
-- [ ] **T6.4 — Tools `analyze_release_readiness`, `sync_repository`, `get_repository_history`**
+- [x] **T6.4 — Tools `analyze_release_readiness`, `sync_repository`, `get_repository_history`**
   - **Arquivos:** `src/mcp/tools/*.ts`.
   - **Spec:** 02-mcp-contracts §3.5–3.7.
   - **Aceite:** `sync_repository` com `readOnlyHint: false, idempotentHint: true` e descrição deixando claro que só grava localmente; demais conforme o padrão da T6.3.

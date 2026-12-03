@@ -9,10 +9,13 @@ import type { GetRepositoryHistory } from '../application/use-cases/get-reposito
 import type { ListPipelineRuns } from '../application/use-cases/list-pipeline-runs.js';
 import type { SearchIssues } from '../application/use-cases/search-issues.js';
 import type { SyncRepository } from '../application/use-cases/sync-repository.js';
+import { registerAnalyzeReleaseReadiness } from './tools/analyze-release-readiness.js';
 import { registerGetPipelineFailureSummary } from './tools/get-pipeline-failure-summary.js';
 import { registerGetPullRequestDetails } from './tools/get-pull-request-details.js';
+import { registerGetRepositoryHistory } from './tools/get-repository-history.js';
 import { registerListPipelineRuns } from './tools/list-pipeline-runs.js';
 import { registerSearchIssues } from './tools/search-issues.js';
+import { registerSyncRepository } from './tools/sync-repository.js';
 
 export const SERVER_INFO = { name: 'mcp-engineering-intelligence', version: '0.1.0' } as const;
 
@@ -42,5 +45,8 @@ export function createServer(deps: ServerDeps): McpServer {
   registerGetPullRequestDetails(server, deps);
   registerListPipelineRuns(server, deps);
   registerGetPipelineFailureSummary(server, deps);
+  registerAnalyzeReleaseReadiness(server, deps);
+  registerSyncRepository(server, deps);
+  registerGetRepositoryHistory(server, deps);
   return server;
 }
