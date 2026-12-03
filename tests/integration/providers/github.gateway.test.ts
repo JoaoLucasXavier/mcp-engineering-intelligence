@@ -11,6 +11,16 @@ import {
   SHA,
   TOKEN,
 } from '../../support/github-gateway.js';
+import { runGatewayContract } from './gateway-contract.js';
+
+runGatewayContract('GitHub', () => ({
+  gateway: makeGithubGateway().gateway,
+  repo: REPO,
+  pullRequest: 42,
+  missingPullRequest: 999,
+  failedRunId: '9104',
+  secrets: [TOKEN, LOG_FIXTURE_TOKEN],
+}));
 
 async function domainError(promise: Promise<unknown>): Promise<DomainError> {
   try {

@@ -45,7 +45,7 @@
   - **Aceite:** `/actions/runs` com filtros `branch` e `status`; `getPipelineFailure` busca `/actions/runs/{id}/jobs`, seleciona jobs com `conclusion = failure`, baixa `/actions/jobs/{id}/logs` (segue o redirect) e aplica `extractLogExcerpt` + redação; teste confirma que o token falso da fixture de log sai como `[REDACTED]`.
   - **Depende de:** T4.5
 
-- [ ] **T4.7 — Suite compartilhada de contrato de gateway**
+- [x] **T4.7 — Suite compartilhada de contrato de gateway**
   - **Objetivo:** asserções reutilizáveis que todo adapter precisa passar.
   - **Arquivos:** `tests/integration/providers/gateway-contract.ts`, uso no teste do GitHub.
   - **Spec:** 06-testing §2.
