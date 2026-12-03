@@ -12,7 +12,7 @@
   - **Aceite:** `connectTestClient(overrides?)` cria o servidor com `createServer` (fake gateway + SQLite temporário + clock fixo), conecta pelo transporte em memória do SDK e devolve `{ client, fakes, close }`.
   - **Depende de:** T6.6, T5.1
 
-- [ ] **T7.2 — Contrato: tools**
+- [x] **T7.2 — Contrato: tools**
   - **Arquivos:** `tests/contract/tools.test.ts`.
   - **Spec:** 06-testing §3.
   - **Aceite:** `initialize`/capabilities; `tools/list` com 7 tools, schemas e annotations; caminho feliz de cada tool validando `structuredContent` contra o `outputSchema`; `VALIDATION_ERROR`, `REPOSITORY_NOT_ALLOWED` e `RATE_LIMITED` (`retryable: true`); um teste de prompt injection (título malicioso aparece sanitizado e delimitado, sem segredo).
