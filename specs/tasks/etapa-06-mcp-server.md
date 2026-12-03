@@ -22,7 +22,7 @@
   - **Aceite:** `createServer` recebe dependências prontas (testável sem stdio); `index.ts` carrega env → logger → banco (migrations) → registry de gateways → casos de uso → servidor → `StdioServerTransport`; encerramento limpo em `SIGINT`/`SIGTERM` (fecha o banco); erro de config encerra com código 1 e mensagem em stderr.
   - **Depende de:** T6.1, T5.7
 
-- [ ] **T6.3 — Tools de leitura live (4)**
+- [x] **T6.3 — Tools de leitura live (4)**
   - **Objetivo:** `search_issues`, `get_pull_request_details`, `list_pipeline_runs`, `get_pipeline_failure_summary`.
   - **Arquivos:** `src/mcp/tools/*.ts` (um por tool), `src/mcp/tools/common.ts` (schemas `provider`/`repository`).
   - **Spec:** 02-mcp-contracts §1, §3.1–3.4.

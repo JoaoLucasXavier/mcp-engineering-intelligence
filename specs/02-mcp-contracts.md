@@ -4,8 +4,8 @@ Contrato público do servidor. Qualquer mudança aqui é uma mudança de API: at
 
 ## 1. Regras gerais para todas as tools
 
-1. Entrada validada por schema Zod (`inputSchema`). Todo campo tem `.describe()` escrito para o modelo.
-2. Saída declarada com `outputSchema` e devolvida em `structuredContent`. O mesmo JSON também vai em `content[0].text`, para clientes que não leem `structuredContent`.
+1. Entrada validada por schema Zod (`inputSchema`). Todo campo tem `.describe()` escrito para o modelo. O `tools/list` anuncia o schema Zod exato, mas a validação estrita roda no handler, que responde com o envelope `VALIDATION_ERROR` (a validação embutida do SDK v2 só devolveria um texto genérico, sem `code`, `retryable` e `hint`).
+2. Saída declarada com `outputSchema` e devolvida em `structuredContent`. O `outputSchema` descreve o envelope de sucesso (§2) com `data` tipado conforme cada tool. O mesmo JSON também vai em `content[0].text`, para clientes que não leem `structuredContent`.
 3. Todo parâmetro `limit` tem máximo. Nenhuma tool retorna mais de 100 itens.
 4. Tools somente leitura declaram `annotations: { readOnlyHint: true, openWorldHint: true }`. `sync_repository` declara `readOnlyHint: false, destructiveHint: false, idempotentHint: true`.
 5. O `repository` precisa estar na allowlist (`REPOSITORIES`). Caso contrário, retorna `REPOSITORY_NOT_ALLOWED` com a lista de repositórios permitidos em `hint`.
