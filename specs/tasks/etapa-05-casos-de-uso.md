@@ -14,7 +14,7 @@
   - **Aceite:** o fake gateway permite programar respostas e erros por método; os builders têm defaults válidos e overrides parciais; reutilizáveis também na Etapa 07.
   - **Depende de:** T3.1, T4.1
 
-- [ ] **T5.2 — `SearchIssues` e `ListPipelineRuns`**
+- [x] **T5.2 — `SearchIssues` e `ListPipelineRuns`**
   - **Arquivos:** `src/application/use-cases/search-issues.ts`, `list-pipeline-runs.ts`, testes.
   - **Spec:** 02-mcp-contracts §3.1, §3.3.
   - **Aceite:** repassa filtros ao gateway; `metadata` com `source: "live"`, `fetchedAt` do `Clock`, `truncated` e `untrustedFields`; repositório fora da allowlist gera `REPOSITORY_NOT_ALLOWED` sem chamar o gateway (assert no fake).
