@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "engineering-intelligence": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["dist/index.js"],
+      "env": {
+        "REPOSITORIES": "github:OWNER/REPO",
+        "GITHUB_TOKEN": "${GITHUB_TOKEN}",
+        "DATABASE_PATH": "./data/engineering.db",
+        "LOG_LEVEL": "info"
+      }
+    }
+  }
+}
