@@ -44,4 +44,4 @@
 - [x] **T1.7 — README inicial**
   - **Objetivo:** apresentação mínima enquanto o projeto é construído.
   - **Arquivos:** `README.md`.
-  - **Aceite:** nome, descrição em uma frase, status "em desenvolvimento", requisitos (Node 24), comandos `pnpm install --frozen-lockfile` / `pnpm run verify` e link para `specs/00-overview.md`. A versão completa é feita na T10.1.
+  - **Aceite:** nome, descrição em uma frase, status "em desenvolvimento", requisitos (Node 24), comandos `pnpm install --frozen-lockfile` / `pnpm run verify` e link para `specs/00-overview.md`. A versão completa é feita na T12.1.

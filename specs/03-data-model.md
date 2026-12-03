@@ -3,6 +3,7 @@
 ## 1. Princípios
 
 - O SQLite é um **cache histórico**, não a fonte da verdade. A fonte é sempre o provedor.
+- O SQLite existe só no **modo local** (stdio). No modo remoto o processo não abre o banco e as capacidades de histórico não são registradas ([02-mcp-contracts.md](02-mcp-contracts.md) §6.1). Histórico remoto com isolamento por usuário fica para o backlog (PostgreSQL, v1.2).
 - Guardar só o necessário para análise. **Não** armazenar diffs, comentários, descrições completas nem logs. Para esses dados, guardar o `url` de origem.
 - Datas em ISO-8601 UTC (`TEXT`). Ex.: `2026-11-25T20:00:00.000Z`.
 - Nenhum token ou credencial no banco.

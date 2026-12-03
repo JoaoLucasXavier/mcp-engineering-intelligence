@@ -6,7 +6,7 @@
 |---|---|---|---|
 | Unitário | `tests/unit/` | Regras de risco, sanitize, parse de `RepositoryRef`, env, mappers, casos de uso | Nenhuma (gateways/store falsos, `Clock` fixo) |
 | Integração | `tests/integration/` | SQLite (migrations, upsert, transação, idempotência), adapters HTTP com `fetch` falso + fixtures, http-client (retry, timeout, rate limit) | SQLite em arquivo temporário |
-| Contrato MCP | `tests/contract/` | Protocolo real: cliente MCP do SDK conectado ao servidor | Servidor completo com gateways falsos |
+| Contrato MCP | `tests/contract/` | Protocolo real: cliente MCP do SDK conectado ao servidor, em memória (stdio) e via HTTP em `127.0.0.1` (modo remoto) | Servidor completo com gateways falsos |
 
 Comandos (`package.json`):
 
@@ -19,7 +19,7 @@ pnpm run test:coverage
 pnpm run verify           # typecheck && lint && format:check && build && test
 ```
 
-**Nenhum teste acessa a rede.** Testes contra APIs reais ficam só no roteiro manual da T7.6.
+**Nenhum teste acessa a rede externa.** Os testes do modo remoto sobem o servidor HTTP em `127.0.0.1`, porta `0` (loopback, sem acesso externo). Testes contra APIs reais ficam só nos roteiros manuais (T7.6, T9.4).
 
 ## 2. Diretrizes
 
@@ -29,6 +29,7 @@ pnpm run verify           # typecheck && lint && format:check && build && test
 - **Suite compartilhada de adapters**: `tests/integration/providers/gateway-contract.ts` define o mesmo conjunto de asserções do port `CodeHostGateway` e roda contra os 3 adapters. Garante que os três se comportam igual para o domínio.
 - **SQLite**: cada teste cria o banco em `os.tmpdir()` com nome único e remove ao final.
 - **Contrato MCP**: conectar `Client` e `McpServer` pelo transporte em memória do SDK (`InMemoryTransport` ou equivalente da versão fixada). Mais **um** smoke test que inicia `dist/index.js` via stdio e executa `tools/list`.
+- **Contrato HTTP (modo remoto)**: `tests/contract/http.test.ts` sobe `src/http/server.ts` em `127.0.0.1:0` com `makeGateways` substituído por um fake que registra o token recebido, e conecta `Client` com o transporte Streamable HTTP de `@modelcontextprotocol/client`, passando os headers. Mais **um** smoke test que inicia `dist/index.js` com `MCP_TRANSPORT=http` e executa `/healthz` e `tools/list`.
 
 ## 3. Casos mínimos do contrato MCP
 
@@ -40,6 +41,18 @@ pnpm run verify           # typecheck && lint && format:check && build && test
 - `tools/call` com gateway lançando rate limit → `RATE_LIMITED`, `retryable: true`.
 - `resources/list` e `resources/templates/list`; `resources/read` de cada URI.
 - `prompts/list` com os 4 prompts; `prompts/get` com argumentos válidos e inválidos.
+
+**Modo remoto** (via HTTP, [02-mcp-contracts.md](02-mcp-contracts.md) §6):
+
+- `initialize` e `tools/list` funcionam sem nenhum header de credencial; `tools/list` retorna as 5 tools do catálogo remoto, `resources/list` os 2 resources e `prompts/list` os 3 prompts.
+- `tools/call` sem `X-GitHub-Token` → `AUTH_ERROR` com hint citando o header.
+- `tools/call` sem `X-MCP-Repositories`, ou com repositório fora dele → `REPOSITORY_NOT_ALLOWED`.
+- `tools/call` com token e allowlist → sucesso, e o fake recebeu exatamente aquele token.
+- Dois clientes simultâneos com tokens e allowlists diferentes: cada um vê só a sua allowlist e cada fake recebe só o seu token.
+- `analyze_release_readiness` → R06 em `rulesSkipped` com o motivo do modo remoto.
+- `engineering://repositories` lista a allowlist da requisição.
+- Header de credencial malformado → `400`; `Host` ou `Origin` fora de `HTTP_ALLOWED_HOSTS` → `403`; acima do rate limit → `429` com `Retry-After`; corpo > 1 MiB → `413`; `GET /mcp` → `405`; `GET /healthz` → `200`; rota desconhecida → `404`.
+- Um token falso (`ghp_…`) enviado em header não aparece em nenhuma resposta nem nos logs capturados (acesso e tool).
 
 ## 4. Cobertura
 
