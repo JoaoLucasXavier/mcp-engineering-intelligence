@@ -11,7 +11,7 @@ Marque a etapa quando **todas** as tarefas dela estiverem `[x]` e `pnpm run veri
 - [x] [Etapa 03 — Persistência SQLite](etapa-03-sqlite.md)
 - [x] [Etapa 04 — Cliente HTTP e adapter GitHub](etapa-04-github.md)
 - [x] [Etapa 05 — Casos de uso](etapa-05-casos-de-uso.md)
-- [ ] [Etapa 06 — Servidor MCP](etapa-06-mcp-server.md)
+- [x] [Etapa 06 — Servidor MCP](etapa-06-mcp-server.md)
 - [ ] [Etapa 07 — Testes de protocolo e integração com Claude Code](etapa-07-protocolo-e-claude-code.md) → **marco: MVP GitHub funcional**
 - [ ] [Etapa 08 — Adapter GitLab](etapa-08-gitlab.md)
 - [ ] [Etapa 09 — Adapter Bitbucket](etapa-09-bitbucket.md)
