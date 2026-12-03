@@ -106,6 +106,8 @@ interface CodeHostGateway {
   getPullRequest(repo: RepositoryRef, number: number): Promise<PullRequestDetails>;
   listPipelineRuns(repo: RepositoryRef, filter: PipelineFilter): Promise<Page<PipelineRun>>;
   getPipelineFailure(repo: RepositoryRef, runId: string): Promise<PipelineFailure>;
+  getRepository(repo: RepositoryRef): Promise<RepositoryInfo>;   // refinamento T4.1
+  usage(): GatewayUsage;                                          // refinamento T4.1
 }
 
 interface IntelligenceStore {
@@ -129,7 +131,12 @@ Refinamentos do `IntelligenceStore` (T3.1):
 - `saveSync` devolve também o `snapshotId`, exigido pela resposta de `sync_repository`.
 - `getHistory` recebe `limit`, o parâmetro de `get_repository_history`.
 
-O caso de uso recebe um `GatewayRegistry` (mapa `provider → CodeHostGateway`) e escolhe o adapter pelo `RepositoryRef.provider`.
+Refinamentos do `CodeHostGateway` (T4.1):
+- Filtros: `IssueFilter { state, labels, assignee?, updatedSince?, limit }`, `PullRequestFilter { state, targetBranch?, limit }` e `PipelineFilter { branch?, status, limit }`. `updatedSince` atende o recorte de 30 dias do `sync_repository`; `targetBranch`, a coleta por `base_branch` do `analyze_release_readiness`.
+- `getRepository(repo)` devolve `{ defaultBranch, webUrl }`: é o padrão de `base_branch` e preenche `repositories.default_branch`/`web_url` no sync.
+- `usage()` devolve os contadores acumulados do cliente HTTP (`apiCalls`, `rateLimitRemaining`). O sync lê antes e depois para gravar `api_calls` e `rate_limit_remaining` em `sync_runs`.
+
+O caso de uso recebe um `GatewayRegistry` (mapa `provider → CodeHostGateway`) e escolhe o adapter pelo `RepositoryRef.provider`. Só provedores com token configurado são registrados; `get(provider)` de um provedor ausente lança `AUTH_ERROR` com hint indicando a variável de token.
 
 ## 4. Stack e decisões
 
