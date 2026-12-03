@@ -9,6 +9,9 @@ const TOKEN_KEY = {
   bitbucket: 'BITBUCKET_TOKEN',
 } as const satisfies Record<Provider, string>;
 
+/** Also used by `pnpm run db:migrate`, which runs without the full configuration. */
+export const DEFAULT_DATABASE_PATH = './data/engineering.db';
+
 const positiveInt = (fallback: number) => z.coerce.number().int().positive().default(fallback);
 
 const csv = (raw: string): string[] =>
@@ -50,7 +53,7 @@ const envSchema = z
     GITLAB_API_URL: z.url().default('https://gitlab.com/api/v4'),
     BITBUCKET_TOKEN: z.string().optional(),
     BITBUCKET_API_URL: z.url().default('https://api.bitbucket.org/2.0'),
-    DATABASE_PATH: z.string().default('./data/engineering.db'),
+    DATABASE_PATH: z.string().default(DEFAULT_DATABASE_PATH),
     HTTP_TIMEOUT_MS: positiveInt(10000),
     LOG_LEVEL: z
       .enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent'])
