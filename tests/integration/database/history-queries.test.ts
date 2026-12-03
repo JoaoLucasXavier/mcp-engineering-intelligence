@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { PipelineRun, RepositorySnapshot } from '../../../src/domain/entities.js';
 import type { RepositoryRef } from '../../../src/domain/repository-ref.js';
 import { READ_QUERIES } from '../../../src/infrastructure/database/sqlite-store.js';
-import { aPipelineRun, NOW } from '../../support/domain-builders.js';
+import { aPipelineRun, NOW } from '../../support/builders.js';
 import { MINUTE } from '../../support/fake-clock.js';
 import { createStoreFixture, type StoreFixture } from '../../support/store-fixture.js';
 

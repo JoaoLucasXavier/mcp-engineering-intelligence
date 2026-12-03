@@ -8,7 +8,7 @@ import {
   daysAgo,
   NOW,
   THRESHOLDS,
-} from '../../support/domain-builders.js';
+} from '../../support/builders.js';
 
 describe('buildSnapshot', () => {
   it('computes every indicator from open items only', () => {

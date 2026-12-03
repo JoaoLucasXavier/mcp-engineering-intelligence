@@ -1,6 +1,12 @@
 // Hand-written builders for domain entities. Each returns a valid, "healthy"
 // value; tests override only the fields that matter to them.
-import type { Issue, PipelineRun, PullRequestDetails } from '../../src/domain/entities.js';
+import type {
+  Issue,
+  PipelineRun,
+  PullRequest,
+  PullRequestDetails,
+  RepositorySnapshot,
+} from '../../src/domain/entities.js';
 import type { RiskThresholds } from '../../src/domain/risk/types.js';
 
 /** Fixed clock value for deterministic ages. */
@@ -63,5 +69,46 @@ export const aPipelineRun = (overrides: Partial<PipelineRun> = {}): PipelineRun 
   finishedAt: daysAgo(1),
   durationSeconds: 120,
   url: 'https://example.test/runs/1',
+  ...overrides,
+});
+
+/** A pull request as listed (no reviews/checks), consistent with `aPullRequest`. */
+export const aPullRequestSummary = (overrides: Partial<PullRequest> = {}): PullRequest => {
+  const {
+    number,
+    title,
+    state,
+    draft,
+    author,
+    sourceBranch,
+    targetBranch,
+    url,
+    createdAt,
+    updatedAt,
+  } = aPullRequest(overrides);
+  return {
+    number,
+    title,
+    state,
+    draft,
+    author,
+    sourceBranch,
+    targetBranch,
+    url,
+    createdAt,
+    updatedAt,
+  };
+};
+
+export const aSnapshot = (overrides: Partial<RepositorySnapshot> = {}): RepositorySnapshot => ({
+  takenAt: daysAgo(1),
+  openIssues: 10,
+  criticalUnassignedIssues: 0,
+  openPullRequests: 5,
+  draftPullRequests: 1,
+  unapprovedPullRequests: 2,
+  failingPullRequests: 0,
+  medianPrAgeDays: 2,
+  failedRunsLast50: 3,
   ...overrides,
 });

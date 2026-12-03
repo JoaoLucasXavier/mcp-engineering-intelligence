@@ -8,9 +8,9 @@
 
 > Padrão para todos os casos de uso: uma classe ou função `execute(input)` que recebe dependências pelo construtor (`registry`, `store`, `clock`, `config`, `logger`); valida a allowlist com `assertAllowed`; retorna `{ data, metadata }` **sem** formatação MCP. Testes em `tests/unit/application/` com fakes simples escritos à mão (sem biblioteca de mock).
 
-- [ ] **T5.1 — Fakes de teste**
+- [x] **T5.1 — Fakes de teste**
   - **Objetivo:** implementações em memória dos ports para os testes de aplicação.
-  - **Arquivos:** `tests/support/fake-gateway.ts`, `tests/support/fake-store.ts`, `tests/support/fixed-clock.ts`, `tests/support/builders.ts` (builders de `PullRequest`, `Issue`, `PipelineRun`).
+  - **Arquivos:** `tests/support/fake-gateway.ts`, `tests/support/fake-store.ts`, `tests/support/builders.ts` (builders de `PullRequest`, `Issue`, `PipelineRun`). O relógio fixo reutiliza `tests/support/fake-clock.ts` (Etapa 03) e `builders.ts` é o antigo `domain-builders.ts`, renomeado.
   - **Aceite:** o fake gateway permite programar respostas e erros por método; os builders têm defaults válidos e overrides parciais; reutilizáveis também na Etapa 07.
   - **Depende de:** T3.1, T4.1
 
