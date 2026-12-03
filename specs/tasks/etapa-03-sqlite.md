@@ -34,7 +34,7 @@
   - **Aceite:** upserts via `ON CONFLICT`; itens abertos ausentes na busca passam a `closed`; snapshot gravado com `sync_run_id`; um erro no meio (simulado) faz rollback total e nada fica persistido; **teste de idempotência**: dois `saveSync` com o mesmo payload deixam as tabelas de estado idênticas e geram diff vazio; datas gravadas em ISO UTC.
   - **Depende de:** T3.3
 
-- [ ] **T3.5 — Store: consultas de histórico**
+- [x] **T3.5 — Store: consultas de histórico**
   - **Objetivo:** leituras para histórico, métricas e regra R05/R06.
   - **Arquivos:** `src/infrastructure/database/sqlite-store.ts`, testes de integração.
   - **Spec:** 02-mcp-contracts §3.7; 04-risk-rules §3 (R05, R06).
