@@ -32,7 +32,7 @@
   - **Aceite:** cada payload validado com schema Zod mínimo (só os campos usados; `passthrough` não é necessário); issues com `pull_request` excluídas; `checks.state` combina check-runs e commit status (qualquer falha → `failure`; algum pendente → `pending`); status de workflow normalizado; textos passam por `sanitize`; `linkedIssues` extraídos de `closes|fixes|resolves #N`.
   - **Depende de:** T2.3, T4.3
 
-- [ ] **T4.5 — Gateway GitHub: issues e pull requests**
+- [x] **T4.5 — Gateway GitHub: issues e pull requests**
   - **Objetivo:** implementar `listIssues`, `listPullRequests` e `getPullRequest`.
   - **Arquivos:** `src/infrastructure/providers/github/github.gateway.ts`, `tests/integration/providers/github.gateway.test.ts`.
   - **Aceite:** endpoints fixos (`/repos/{owner}/{repo}/issues`, `/pulls`, `/pulls/{n}`, `/pulls/{n}/reviews`, `/commits/{sha}/check-runs`, `/commits/{sha}/status`); filtro de labels e `assignee=none` repassados à API; respeita `limit`; aprovação = última review de cada revisor é `APPROVED` e nenhuma está em `CHANGES_REQUESTED`; testes com fetch falso roteado para fixtures.
