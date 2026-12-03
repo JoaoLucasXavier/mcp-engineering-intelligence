@@ -10,6 +10,7 @@ import { GetPipelineFailureSummary } from './application/use-cases/get-pipeline-
 import { GetPullRequestDetails } from './application/use-cases/get-pull-request-details.js';
 import { GetRepositoryHistory } from './application/use-cases/get-repository-history.js';
 import { ListPipelineRuns } from './application/use-cases/list-pipeline-runs.js';
+import { ReadLocalResources } from './application/use-cases/read-local-resources.js';
 import { SearchIssues } from './application/use-cases/search-issues.js';
 import { SyncRepository } from './application/use-cases/sync-repository.js';
 import { EnvError, loadEnv, type Env } from './config/env.js';
@@ -73,6 +74,8 @@ const live = { registry, clock: systemClock, config };
 
 const server = createServer({
   logger,
+  allowlist: env.REPOSITORIES,
+  resources: new ReadLocalResources({ store, clock: systemClock, config }),
   useCases: {
     searchIssues: new SearchIssues(live),
     getPullRequestDetails: new GetPullRequestDetails(live),

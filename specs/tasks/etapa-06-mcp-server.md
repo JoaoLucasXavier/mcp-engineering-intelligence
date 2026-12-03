@@ -35,7 +35,7 @@
   - **Aceite:** `sync_repository` com `readOnlyHint: false, idempotentHint: true` e descrição deixando claro que só grava localmente; demais conforme o padrão da T6.3.
   - **Depende de:** T6.3
 
-- [ ] **T6.5 — Resources (5)**
+- [x] **T6.5 — Resources (5)**
   - **Arquivos:** `src/mcp/resources/*.ts`.
   - **Spec:** 02-mcp-contracts §4.
   - **Aceite:** `engineering://repositories` e `engineering://policies/release-readiness` como resources estáticos; os 3 por repositório como `ResourceTemplate` com `list` enumerando a allowlist; `{path}` decodificado e validado com `parseRepositoryRef` + `assertAllowed`; a policy publica os thresholds efetivos da config; nenhum resource chama o provedor.

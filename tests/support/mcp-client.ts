@@ -14,6 +14,7 @@ import { GetPipelineFailureSummary } from '../../src/application/use-cases/get-p
 import { GetPullRequestDetails } from '../../src/application/use-cases/get-pull-request-details.js';
 import { GetRepositoryHistory } from '../../src/application/use-cases/get-repository-history.js';
 import { ListPipelineRuns } from '../../src/application/use-cases/list-pipeline-runs.js';
+import { ReadLocalResources } from '../../src/application/use-cases/read-local-resources.js';
 import { SearchIssues } from '../../src/application/use-cases/search-issues.js';
 import { SyncRepository } from '../../src/application/use-cases/sync-repository.js';
 import { createServer, type UseCases } from '../../src/mcp/server.js';
@@ -42,7 +43,12 @@ export function buildUseCases(deps: AppDeps): UseCases {
 export async function connectClient(
   deps: AppDeps,
 ): Promise<{ client: Client; close: () => Promise<void> }> {
-  const server = createServer({ logger: deps.logger, useCases: buildUseCases(deps) });
+  const server = createServer({
+    logger: deps.logger,
+    useCases: buildUseCases(deps),
+    resources: new ReadLocalResources(deps),
+    allowlist: deps.config.allowlist,
+  });
   const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
   const client = new Client({ name: 'contract-test', version: '1.0.0' });
   await server.connect(serverTransport);
