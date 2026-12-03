@@ -20,7 +20,7 @@
   - **Aceite:** repassa filtros ao gateway; `metadata` com `source: "live"`, `fetchedAt` do `Clock`, `truncated` e `untrustedFields`; repositório fora da allowlist gera `REPOSITORY_NOT_ALLOWED` sem chamar o gateway (assert no fake).
   - **Depende de:** T5.1
 
-- [ ] **T5.3 — `GetPullRequestDetails`**
+- [x] **T5.3 — `GetPullRequestDetails`**
   - **Arquivos:** `src/application/use-cases/get-pull-request-details.ts`, testes.
   - **Spec:** 02-mcp-contracts §3.2; 04-risk-rules §5.
   - **Aceite:** inclui `ageDays` e `risks` calculados pelas regras de PR do domínio; PR draft sem R02/R03.
