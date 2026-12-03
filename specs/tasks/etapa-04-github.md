@@ -20,7 +20,7 @@
   - **Aceite:** `fetch` injetável; timeout gera `TIMEOUT`; retry só em 5xx/rede/429 curto (máx. 2 tentativas extras, backoff com jitter e `sleep` injetável para teste rápido); 401/403/404/429 mapeados para os códigos da spec; lê headers de rate limit e expõe `rateLimitRemaining` e `apiCalls`; helper de paginação por `Link` e por `next` com parada no `limit`; nenhuma mensagem de erro contém headers ou token (teste dedicado).
   - **Depende de:** T2.1
 
-- [ ] **T4.3 — Fixtures GitHub**
+- [x] **T4.3 — Fixtures GitHub**
   - **Objetivo:** payloads reais e anonimizados para testes.
   - **Arquivos:** `tests/fixtures/github/*.json`.
   - **Aceite:** fixtures para: lista de issues (incluindo um item que é PR, que deve ser filtrado), lista de PRs, detalhe de PR, reviews, check-runs, commit status combinado, workflow runs, jobs de um run com falha, log de job (texto) contendo um token falso. Origem documentada em `tests/fixtures/README.md` (endpoint e data da captura). Sem dados pessoais reais.

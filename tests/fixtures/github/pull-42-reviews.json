@@ -1,0 +1,102 @@
+[
+  {
+    "id": 4001,
+    "node_id": "PRR_kwDO0001",
+    "user": {
+      "login": "octo-bob",
+      "id": 1001,
+      "node_id": "U_kgDO0001",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1001?v=4",
+      "html_url": "https://github.com/octo-bob",
+      "type": "User",
+      "site_admin": false
+    },
+    "body": "",
+    "state": "CHANGES_REQUESTED",
+    "html_url": "https://github.com/acme/widgets/pull/42#pullrequestreview-4001",
+    "pull_request_url": "https://api.github.com/repos/acme/widgets/pulls/42",
+    "author_association": "MEMBER",
+    "submitted_at": "2026-11-12T10:00:00Z",
+    "commit_id": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678"
+  },
+  {
+    "id": 4002,
+    "node_id": "PRR_kwDO0002",
+    "user": {
+      "login": "octo-carol",
+      "id": 1002,
+      "node_id": "U_kgDO0002",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1002?v=4",
+      "html_url": "https://github.com/octo-carol",
+      "type": "User",
+      "site_admin": false
+    },
+    "body": "",
+    "state": "APPROVED",
+    "html_url": "https://github.com/acme/widgets/pull/42#pullrequestreview-4002",
+    "pull_request_url": "https://api.github.com/repos/acme/widgets/pulls/42",
+    "author_association": "MEMBER",
+    "submitted_at": "2026-11-13T11:00:00Z",
+    "commit_id": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678"
+  },
+  {
+    "id": 4003,
+    "node_id": "PRR_kwDO0003",
+    "user": {
+      "login": "octo-bob",
+      "id": 1001,
+      "node_id": "U_kgDO0001",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1001?v=4",
+      "html_url": "https://github.com/octo-bob",
+      "type": "User",
+      "site_admin": false
+    },
+    "body": "",
+    "state": "COMMENTED",
+    "html_url": "https://github.com/acme/widgets/pull/42#pullrequestreview-4003",
+    "pull_request_url": "https://api.github.com/repos/acme/widgets/pulls/42",
+    "author_association": "MEMBER",
+    "submitted_at": "2026-11-14T09:00:00Z",
+    "commit_id": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678"
+  },
+  {
+    "id": 4004,
+    "node_id": "PRR_kwDO0004",
+    "user": {
+      "login": "octo-bob",
+      "id": 1001,
+      "node_id": "U_kgDO0001",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1001?v=4",
+      "html_url": "https://github.com/octo-bob",
+      "type": "User",
+      "site_admin": false
+    },
+    "body": "",
+    "state": "APPROVED",
+    "html_url": "https://github.com/acme/widgets/pull/42#pullrequestreview-4004",
+    "pull_request_url": "https://api.github.com/repos/acme/widgets/pulls/42",
+    "author_association": "MEMBER",
+    "submitted_at": "2026-11-20T15:00:00Z",
+    "commit_id": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678"
+  },
+  {
+    "id": 4005,
+    "node_id": "PRR_kwDO0005",
+    "user": {
+      "login": "octo-dave",
+      "id": 1003,
+      "node_id": "U_kgDO0003",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1003?v=4",
+      "html_url": "https://github.com/octo-dave",
+      "type": "User",
+      "site_admin": false
+    },
+    "body": "",
+    "state": "COMMENTED",
+    "html_url": "https://github.com/acme/widgets/pull/42#pullrequestreview-4005",
+    "pull_request_url": "https://api.github.com/repos/acme/widgets/pulls/42",
+    "author_association": "MEMBER",
+    "submitted_at": "2026-11-21T08:00:00Z",
+    "commit_id": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678"
+  }
+]
