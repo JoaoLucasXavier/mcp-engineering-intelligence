@@ -26,7 +26,7 @@
   - **Aceite:** inclui `ageDays` e `risks` calculados pelas regras de PR do domínio; PR draft sem R02/R03.
   - **Depende de:** T5.1
 
-- [ ] **T5.4 — `GetPipelineFailureSummary`**
+- [x] **T5.4 — `GetPipelineFailureSummary`**
   - **Arquivos:** `src/application/use-cases/get-pipeline-failure-summary.ts`, testes.
   - **Spec:** 02-mcp-contracts §3.4.
   - **Aceite:** run que não falhou retorna `failedJobs: []` com indicação clara; erros do gateway propagados como `DomainError`.
