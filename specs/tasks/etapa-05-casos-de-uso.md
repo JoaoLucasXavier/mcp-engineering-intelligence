@@ -44,7 +44,7 @@
   - **Aceite:** padrões de datas aplicados; `NO_LOCAL_DATA` quando vazio; `metadata.source = "local"` e `stale` calculado com `DATA_STALE_AFTER_MINUTES`.
   - **Depende de:** T5.1
 
-- [ ] **T5.7 — `AnalyzeReleaseReadiness`**
+- [x] **T5.7 — `AnalyzeReleaseReadiness`**
   - **Arquivos:** `src/application/use-cases/analyze-release-readiness.ts`, testes.
   - **Spec:** 02-mcp-contracts §3.5; 04-risk-rules (completo).
   - **Aceite:** coleta PRs da base branch, issues críticas, runs recentes e último snapshot; delega a decisão ao `assessRelease` (nenhuma regra reimplementada aqui); sem snapshot, R06 entra em `rulesSkipped`; teste de cenário completo com resultado `BLOCKED` e outro com `READY`; cobertura de `src/application/` ≥ 80%.
