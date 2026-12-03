@@ -18,7 +18,7 @@
   - **Aceite:** `initialize`/capabilities; `tools/list` com 7 tools, schemas e annotations; caminho feliz de cada tool validando `structuredContent` contra o `outputSchema`; `VALIDATION_ERROR`, `REPOSITORY_NOT_ALLOWED` e `RATE_LIMITED` (`retryable: true`); um teste de prompt injection (título malicioso aparece sanitizado e delimitado, sem segredo).
   - **Depende de:** T7.1
 
-- [ ] **T7.3 — Contrato: resources e prompts**
+- [x] **T7.3 — Contrato: resources e prompts**
   - **Arquivos:** `tests/contract/resources-prompts.test.ts`.
   - **Aceite:** `resources/list`, `resources/templates/list`, `resources/read` de cada URI (incluindo path GitLab com `%2F`); `prompts/list` com 4 prompts; `prompts/get` válido e com argumento faltando.
   - **Depende de:** T7.1
