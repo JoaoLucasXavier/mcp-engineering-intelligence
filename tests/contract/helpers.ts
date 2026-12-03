@@ -2,7 +2,7 @@
 // transport to createServer(), with a fake gateway, a real SQLite store on a
 // temporary file and a fixed clock.
 import type { Client } from '@modelcontextprotocol/client';
-import { GatewayRegistry } from '../../src/application/ports.js';
+import { GatewayRegistry, type CodeHostGateway } from '../../src/application/ports.js';
 import type { UseCaseConfig } from '../../src/application/use-cases/common.js';
 import type { SqliteStore } from '../../src/infrastructure/database/sqlite-store.js';
 import { NOW, THRESHOLDS } from '../support/builders.js';
@@ -30,6 +30,8 @@ export interface TestConnection {
 
 export interface TestOverrides {
   config?: Partial<UseCaseConfig>;
+  /** Replaces the fake gateway (e.g. a real adapter fed by fixtures). */
+  gateways?: CodeHostGateway[];
 }
 
 export const DEFAULT_CONFIG: UseCaseConfig = {
@@ -44,7 +46,7 @@ export async function connectTestClient(overrides: TestOverrides = {}): Promise<
   const logger = new MemoryLogger();
   const config = { ...DEFAULT_CONFIG, ...overrides.config };
   const { client, close } = await connectClient({
-    registry: new GatewayRegistry([gateway]),
+    registry: new GatewayRegistry(overrides.gateways ?? [gateway]),
     store: fixture.store,
     clock: fixture.clock,
     config,
