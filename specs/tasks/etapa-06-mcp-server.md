@@ -15,7 +15,7 @@
   - **Aceite:** Pino em stderr com `redact`; `ok(data, metadata)` produz `structuredContent` + `content[0].text` (com aviso de dados antigos e delimitadores de conteúdo externo); `fail(error)` converte `DomainError` → envelope com `isError: true` e erro desconhecido → `INTERNAL_ERROR` genérico; `withToolLogging(toolName, handler)` gera `requestId`, mede a duração e emite um log por chamada.
   - **Depende de:** T2.1
 
-- [ ] **T6.2 — `server.ts` e entrypoint stdio**
+- [x] **T6.2 — `server.ts` e entrypoint stdio**
   - **Objetivo:** composition root e inicialização do servidor.
   - **Arquivos:** `src/mcp/server.ts` (`createServer(deps)`), `src/index.ts`.
   - **Spec:** 01-architecture §1 (regra 5).
