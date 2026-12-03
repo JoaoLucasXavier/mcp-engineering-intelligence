@@ -1,22 +1,35 @@
 // SQLite implementation of the IntelligenceStore port (03-data-model §5).
-// Rows never leave this file: every read is mapped to a domain type.
+// Rows never leave infrastructure/: every read is mapped to a domain type.
 import type {
   Clock,
+  DateRange,
+  IntelligenceStore,
   RepositoryDetails,
+  RepositoryHistory,
   RepositorySummary,
   SavedSync,
   SyncPayload,
 } from '../../application/ports.js';
-import type { SyncRun, SyncScope, SyncStatus } from '../../domain/entities.js';
+import type { PipelineRun, RepositorySnapshot, SyncRun, SyncScope } from '../../domain/entities.js';
 import { DomainError, type ErrorCode } from '../../domain/errors.js';
 import { createRepositoryRef, type RepositoryRef } from '../../domain/repository-ref.js';
 import { sanitize } from '../../domain/sanitize.js';
 import type { SqliteDatabase } from './sqlite.js';
 import {
+  type PipelineRunRow,
+  type RepositoryRow,
+  type SnapshotRow,
+  type SyncRunRow,
+  toPipelineRun,
+  toSnapshot,
+  toSyncRun,
+} from './sqlite-rows.js';
+import {
   insertSnapshot,
   saveIssues,
   savePipelineRuns,
   savePullRequests,
+  toUtc,
 } from './sqlite-sync-writer.js';
 
 /** A `running` sync older than this belongs to a process that died (03-data-model §5). */
@@ -32,46 +45,28 @@ export interface SyncOutcome {
   rateLimitRemaining: number | null;
 }
 
-interface SyncRunRow {
-  id: number;
-  repository_id: number;
-  scope: string;
-  status: string;
-  started_at: string;
-  finished_at: string | null;
-  duration_ms: number | null;
-  issues_count: number;
-  prs_count: number;
-  runs_count: number;
-  api_calls: number;
-  rate_limit_remaining: number | null;
-  error_code: string | null;
-  error_message: string | null;
-}
-
-interface RepositoryRow {
-  provider: string;
-  path: string;
-  default_branch: string | null;
-  web_url: string | null;
-  last_synced_at: string | null;
-}
-
-const toSyncRun = (row: SyncRunRow): SyncRun => ({
-  id: row.id,
-  scope: row.scope as SyncScope,
-  status: row.status as SyncStatus,
-  startedAt: row.started_at,
-  finishedAt: row.finished_at,
-  durationMs: row.duration_ms,
-  issuesCount: row.issues_count,
-  pullRequestsCount: row.prs_count,
-  pipelineRunsCount: row.runs_count,
-  apiCalls: row.api_calls,
-  rateLimitRemaining: row.rate_limit_remaining,
-  errorCode: row.error_code,
-  errorMessage: row.error_message,
-});
+/**
+ * Read queries, exported so a test can check with EXPLAIN QUERY PLAN that
+ * each one is served by the index defined for it in 001_init.sql. The `id`
+ * tiebreak keeps the order deterministic; SQLite sorts only rows sharing a
+ * timestamp for it (TEMP B-TREE FOR LAST TERM).
+ */
+export const READ_QUERIES = {
+  /** idx_snapshots_repo_time */
+  latestSnapshots: `SELECT * FROM repository_snapshots WHERE repository_id = ?
+    ORDER BY taken_at DESC, id DESC LIMIT ?`,
+  /** idx_snapshots_repo_time: the most recent `limit` in the range, re-sorted oldest first. */
+  snapshotsInRange: `SELECT * FROM (
+      SELECT * FROM repository_snapshots WHERE repository_id = ? AND taken_at BETWEEN ? AND ?
+      ORDER BY taken_at DESC, id DESC LIMIT ?
+    ) ORDER BY taken_at, id`,
+  /** idx_sync_runs_repo_time */
+  syncRunsInRange: `SELECT * FROM sync_runs WHERE repository_id = ? AND started_at BETWEEN ? AND ?
+    ORDER BY started_at, id`,
+  /** idx_runs_repo_branch_time */
+  recentPipelineRuns: `SELECT * FROM pipeline_runs WHERE repository_id = ? AND branch = ?
+    ORDER BY started_at DESC LIMIT ?`,
+} as const;
 
 /**
  * Runs a synchronous database operation behind the async port. SQLite errors
@@ -91,7 +86,7 @@ function storage<T>(operation: () => T): Promise<T> {
   }
 }
 
-export class SqliteStore {
+export class SqliteStore implements IntelligenceStore {
   constructor(
     private readonly db: SqliteDatabase,
     private readonly clock: Clock,
@@ -234,6 +229,62 @@ export class SqliteStore {
           lastSyncedAt: row.last_synced_at,
         })),
     );
+  }
+
+  getLatestSnapshots(repo: RepositoryRef, limit: number): Promise<RepositorySnapshot[]> {
+    return storage(() => {
+      const repositoryId = this.repositoryId(repo);
+      if (repositoryId === null) return [];
+      return this.db
+        .prepare<[number, number], SnapshotRow>(READ_QUERIES.latestSnapshots)
+        .all(repositoryId, limit)
+        .map(toSnapshot);
+    });
+  }
+
+  /** Bounds are inclusive and normalized to UTC; an unknown repository has no history. */
+  getHistory(repo: RepositoryRef, range: DateRange, limit: number): Promise<RepositoryHistory> {
+    return storage(() => {
+      const repositoryId = this.repositoryId(repo);
+      if (repositoryId === null) return { snapshots: [], syncRuns: [] };
+      const from = toUtc(range.from);
+      const to = toUtc(range.to);
+      return {
+        snapshots: this.db
+          .prepare<[number, string, string, number], SnapshotRow>(READ_QUERIES.snapshotsInRange)
+          .all(repositoryId, from, to, limit)
+          .map(toSnapshot),
+        syncRuns: this.db
+          .prepare<[number, string, string], SyncRunRow>(READ_QUERIES.syncRunsInRange)
+          .all(repositoryId, from, to)
+          .map(toSyncRun),
+      };
+    });
+  }
+
+  /** Runs without a start time come last. */
+  getRecentPipelineRuns(
+    repo: RepositoryRef,
+    branch: string,
+    limit: number,
+  ): Promise<PipelineRun[]> {
+    return storage(() => {
+      const repositoryId = this.repositoryId(repo);
+      if (repositoryId === null) return [];
+      return this.db
+        .prepare<[number, string, number], PipelineRunRow>(READ_QUERIES.recentPipelineRuns)
+        .all(repositoryId, branch, limit)
+        .map(toPipelineRun);
+    });
+  }
+
+  private repositoryId(repo: RepositoryRef): number | null {
+    const row = this.db
+      .prepare<[string, string], { id: number }>(
+        'SELECT id FROM repositories WHERE provider = ? AND path = ?',
+      )
+      .get(repo.provider, repo.path);
+    return row?.id ?? null;
   }
 
   private nowIso(): string {
