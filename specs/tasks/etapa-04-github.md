@@ -25,7 +25,7 @@
   - **Arquivos:** `tests/fixtures/github/*.json`.
   - **Aceite:** fixtures para: lista de issues (incluindo um item que é PR, que deve ser filtrado), lista de PRs, detalhe de PR, reviews, check-runs, commit status combinado, workflow runs, jobs de um run com falha, log de job (texto) contendo um token falso. Origem documentada em `tests/fixtures/README.md` (endpoint e data da captura). Sem dados pessoais reais.
 
-- [ ] **T4.4 — Mapper GitHub**
+- [x] **T4.4 — Mapper GitHub**
   - **Objetivo:** converter payloads `unknown` do GitHub em entidades do domínio.
   - **Arquivos:** `src/infrastructure/providers/github/github.mapper.ts`, `tests/unit/infrastructure/github.mapper.test.ts`.
   - **Spec:** 00-overview §4; 02-mcp-contracts §3 (campos de saída); 05-security §3.
