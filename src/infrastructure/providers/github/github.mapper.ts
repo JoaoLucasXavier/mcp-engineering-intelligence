@@ -313,14 +313,6 @@ export function normalizeRunStatus(
   return RUN_CONCLUSIONS[conclusion] ?? 'failure';
 }
 
-/** GitHub API value for a normalized status filter (`status` query parameter). */
-export const RUN_STATUS_QUERY: Record<PipelineStatus, string> = {
-  success: 'success',
-  failure: 'failure',
-  in_progress: 'in_progress',
-  cancelled: 'cancelled',
-};
-
 function toPipelineRun(run: z.infer<typeof runSchema>, secrets: Secrets): PipelineRun {
   const status = normalizeRunStatus(run.status, run.conclusion);
   const startedAt = run.run_started_at ?? run.created_at;

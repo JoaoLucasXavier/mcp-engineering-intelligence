@@ -6,6 +6,7 @@ import type {
   GatewayUsage,
   IssueFilter,
   Logger,
+  PipelineFilter,
   PullRequestFilter,
   RepositoryInfo,
 } from '../../../application/ports.js';
@@ -19,11 +20,15 @@ import type {
 } from '../../../domain/entities.js';
 import { DomainError } from '../../../domain/errors.js';
 import type { RepositoryRef } from '../../../domain/repository-ref.js';
+import { extractLogExcerpt, sanitize } from '../../../domain/sanitize.js';
 import { HttpClient, linkNext, type FetchFn } from '../../http/http-client.js';
 import {
   headSha,
   isPullRequestItem,
+  mapFailedJobs,
   mapIssues,
+  mapPipelineRun,
+  mapPipelineRuns,
   mapPullRequestDetails,
   mapPullRequests,
   mapRepository,
@@ -41,6 +46,16 @@ export interface GithubGatewayOptions {
 }
 
 const MAX_PAGE_SIZE = 100;
+
+const LOG_UNAVAILABLE = '[log unavailable: expired or deleted]';
+
+const runsOf = (body: unknown): unknown[] =>
+  typeof body === 'object' &&
+  body !== null &&
+  'workflow_runs' in body &&
+  Array.isArray(body.workflow_runs)
+    ? body.workflow_runs
+    : [];
 
 const asArray = (body: unknown): unknown[] => (Array.isArray(body) ? body : []);
 
@@ -130,13 +145,63 @@ export class GithubGateway implements CodeHostGateway {
     );
   }
 
-  // Implemented in T4.6.
-  listPipelineRuns(): Promise<Page<PipelineRun>> {
-    return Promise.reject(new DomainError('CAPABILITY_NOT_SUPPORTED', 'Not implemented yet.'));
+  async listPipelineRuns(repo: RepositoryRef, filter: PipelineFilter): Promise<Page<PipelineRun>> {
+    const page = await this.http.paginate(`${this.repoPath(repo)}/actions/runs`, {
+      query: {
+        branch: filter.branch,
+        status: filter.status === 'all' ? undefined : filter.status,
+        per_page: Math.min(MAX_PAGE_SIZE, filter.limit),
+      },
+      limit: filter.limit,
+      items: (body) => runsOf(body),
+      next: (_body, headers) => linkNext(headers),
+    });
+    const runs = mapPipelineRuns({ workflow_runs: page.items }, this.secrets);
+    // The API filters by raw conclusion; keep only runs whose normalized status matches.
+    const items =
+      filter.status === 'all' ? runs : runs.filter((run) => run.status === filter.status);
+    return { items, hasMore: page.hasMore };
   }
 
-  getPipelineFailure(): Promise<PipelineFailure> {
-    return Promise.reject(new DomainError('CAPABILITY_NOT_SUPPORTED', 'Not implemented yet.'));
+  async getPipelineFailure(repo: RepositoryRef, runId: string): Promise<PipelineFailure> {
+    if (!/^\d+$/.test(runId)) {
+      throw new DomainError('VALIDATION_ERROR', 'GitHub workflow run ids are numeric.', {
+        hint: 'Use the id from list_pipeline_runs.',
+      });
+    }
+    const base = this.repoPath(repo);
+    const run = mapPipelineRun(
+      (await this.http.getJson(`${base}/actions/runs/${runId}`)).body,
+      this.secrets,
+    );
+    if (run.status !== 'failure') return { run, failedJobs: [] };
+
+    const jobs = await this.http.getJson(`${base}/actions/runs/${runId}/jobs`, {
+      filter: 'latest',
+      per_page: MAX_PAGE_SIZE,
+    });
+    const failedJobs = await Promise.all(
+      mapFailedJobs(jobs.body, this.secrets).map(async (job) => ({
+        name: job.name,
+        url: job.url,
+        failedSteps: job.failedSteps,
+        log: await this.jobLogExcerpt(base, job.id),
+      })),
+    );
+    return { run, failedJobs };
+  }
+
+  // The logs endpoint answers with a redirect to the raw text; fetch follows it
+  // and drops the Authorization header on the cross-origin hop.
+  private async jobLogExcerpt(base: string, jobId: number): Promise<string> {
+    try {
+      const log = await this.http.getText(`${base}/actions/jobs/${String(jobId)}/logs`);
+      return sanitize(extractLogExcerpt(log), 'log', this.secrets).text;
+    } catch (error) {
+      // Logs expire or may be unavailable while the summary itself is still useful.
+      if (error instanceof DomainError && error.code === 'NOT_FOUND') return LOG_UNAVAILABLE;
+      throw error;
+    }
   }
 
   /** `repos/{owner}/{repo}`. GitHub repositories have exactly two segments. */
