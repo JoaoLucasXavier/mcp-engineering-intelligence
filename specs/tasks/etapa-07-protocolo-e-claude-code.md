@@ -6,7 +6,7 @@
 
 ---
 
-- [ ] **T7.1 — Harness de teste de contrato**
+- [x] **T7.1 — Harness de teste de contrato**
   - **Objetivo:** conectar um `Client` MCP real ao servidor em memória.
   - **Arquivos:** `tests/contract/helpers.ts`.
   - **Aceite:** `connectTestClient(overrides?)` cria o servidor com `createServer` (fake gateway + SQLite temporário + clock fixo), conecta pelo transporte em memória do SDK e devolve `{ client, fakes, close }`.
