@@ -1,6 +1,6 @@
 # Plano de execução
 
-O desenvolvimento está dividido em **10 etapas**. Cada etapa tem um arquivo próprio com tarefas pequenas e independentes, cada uma com checkbox.
+O desenvolvimento está dividido em **12 etapas**. Cada etapa tem um arquivo próprio com tarefas pequenas e independentes, cada uma com checkbox.
 
 ## Status das etapas
 
@@ -13,11 +13,13 @@ Marque a etapa quando **todas** as tarefas dela estiverem `[x]` e `pnpm run veri
 - [x] [Etapa 05 — Casos de uso](etapa-05-casos-de-uso.md)
 - [x] [Etapa 06 — Servidor MCP](etapa-06-mcp-server.md)
 - [ ] [Etapa 07 — Testes de protocolo e integração com Claude Code](etapa-07-protocolo-e-claude-code.md) → **marco: MVP GitHub funcional**
-- [ ] [Etapa 08 — Adapter GitLab](etapa-08-gitlab.md)
-- [ ] [Etapa 09 — Adapter Bitbucket](etapa-09-bitbucket.md)
-- [ ] [Etapa 10 — Documentação, revisão de segurança e release v1.0.0](etapa-10-docs-e-release.md)
+- [ ] [Etapa 08 — Modo remoto: Streamable HTTP com credenciais por requisição](etapa-08-modo-remoto-http.md)
+- [ ] [Etapa 09 — Deploy gratuito no Render e conexão remota](etapa-09-deploy-render.md) → **marco: MCP remoto público**
+- [ ] [Etapa 10 — Adapter GitLab](etapa-10-gitlab.md)
+- [ ] [Etapa 11 — Adapter Bitbucket](etapa-11-bitbucket.md)
+- [ ] [Etapa 12 — Documentação, revisão de segurança e release v1.0.0](etapa-12-docs-e-release.md)
 
-A ordem foi pensada para que cada etapa entregue algo testável. O domínio vem antes do I/O e o protocolo MCP só entra quando os casos de uso já funcionam sem ele.
+A ordem foi pensada para que cada etapa entregue algo testável. O domínio vem antes do I/O e o protocolo MCP só entra quando os casos de uso já funcionam sem ele. O modo remoto (08–09) vem logo após o MVP GitHub para que a instância pública fique disponível cedo. Os adapters GitLab e Bitbucket (10–11) funcionam nos dois modos sem mudança extra, porque o modo remoto só troca a origem das credenciais.
 
 ## Formato de uma tarefa
 

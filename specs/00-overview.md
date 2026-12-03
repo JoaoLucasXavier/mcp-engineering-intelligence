@@ -8,6 +8,15 @@
 
 Ele permite que a IA consulte issues, analise Pull Requests, investigue falhas de CI/CD, avalie a prontidão de um release e compare o estado atual com o histórico salvo localmente em SQLite.
 
+O servidor roda em **dois modos**, com o mesmo código e o mesmo contrato ([01-architecture.md](01-architecture.md) §7):
+
+| Modo | Transporte | Para quem | Credenciais | Histórico |
+|---|---|---|---|---|
+| **Local** | stdio (o cliente inicia o processo) | Quem quer o token só na própria máquina | Variáveis de ambiente | SQLite local |
+| **Remoto** | Streamable HTTP (instância pública gratuita no Render) | Quem quer usar sem clonar nem instalar nada | Token **do próprio usuário**, enviado em header a cada requisição | Não há (stateless) |
+
+O servidor remoto não tem token próprio: cada usuário usa o seu, e nada é compartilhado entre usuários.
+
 ## 2. Problema
 
 As informações para investigar um problema ficam espalhadas entre issues, PRs, reviews, execuções de pipeline e histórico. O desenvolvedor abre várias páginas e cruza tudo manualmente.
@@ -25,7 +34,7 @@ O servidor expõe esses dados como **tools MCP com contratos estritos**. Com iss
 
 | # | Capacidade | Descrição |
 |---|---|---|
-| F1 | Repositórios autorizados | Só acessa repositórios listados na configuração (allowlist). |
+| F1 | Repositórios autorizados | Só acessa repositórios da allowlist: `REPOSITORIES` no modo local, header `X-MCP-Repositories` no remoto. |
 | F2 | Buscar issues | Filtros por estado, labels, responsável, com limite. |
 | F3 | Detalhar Pull Request | Alterações, reviews, checks e issues vinculadas. |
 | F4 | Listar execuções de pipeline | Por branch e status, com duração e link. |
@@ -34,18 +43,20 @@ O servidor expõe esses dados como **tools MCP com contratos estritos**. Com iss
 | F7 | Sincronizar repositório | Persiste estado atual + snapshot agregado no SQLite (idempotente). |
 | F8 | Consultar histórico | Evolução dos indicadores entre sincronizações. |
 | F9 | Multi-provedor | GitHub (primeiro), GitLab e Bitbucket via adapters independentes. |
+| F10 | Modo remoto | Streamable HTTP stateless com token e allowlist por requisição, hospedado gratuitamente no Render. Catálogo sem as capacidades de histórico (F7, F8). |
 
 ### Fora de escopo (v1.0)
 
 - Dashboard web ou qualquer UI.
-- Autenticação própria de usuários / multi-tenant.
+- Contas de usuário, OAuth/GitHub App e qualquer estado por usuário no servidor remoto (backlog v1.1).
+- Histórico no modo remoto e PostgreSQL (backlog v1.2).
 - **Qualquer escrita no provedor** (fechar issue, aprovar, merge, criar branch, comentar).
 - Execução de comandos arbitrários ou endpoints HTTP escolhidos pelo modelo.
-- Transporte remoto (Streamable HTTP), deploy em nuvem, Kubernetes.
+- Kubernetes ou qualquer hospedagem além do Render gratuito.
 - Jira, Slack, SonarQube, Trivy.
-- PostgreSQL ou ORM pesado.
+- ORM pesado.
 
-Essas evoluções entram na seção "Roadmap" do README (Etapa 10). Não implemente nenhuma delas antes do release v1.0.0.
+Essas evoluções entram na seção "Roadmap" do README (Etapa 12). Não implemente nenhuma delas antes do release v1.0.0.
 
 ## 4. Glossário e mapeamento entre provedores
 
@@ -78,12 +89,13 @@ Quando um provedor não suporta uma capacidade (ex.: issue tracker desabilitado 
 ## 6. Definição de pronto (v1.0.0)
 
 - [ ] Servidor conecta ao Claude Code via stdio e lista tools, resources e prompts.
-- [ ] 7 tools, 5 resources e 4 prompts implementados conforme [02-mcp-contracts.md](02-mcp-contracts.md).
+- [ ] Instância remota pública no Render: Claude Code e Cursor conectam via Streamable HTTP com o token do próprio usuário.
+- [ ] 7 tools, 5 resources e 4 prompts implementados conforme [02-mcp-contracts.md](02-mcp-contracts.md) (catálogo remoto: §6).
 - [ ] Integração real com GitHub, GitLab e Bitbucket (cada um com testes de adapter).
 - [ ] SQLite com migrations versionadas, sincronização idempotente e histórico consultável.
 - [ ] Análise de release com regras determinísticas e evidências.
 - [ ] Entradas validadas com Zod; erros padronizados e recuperáveis.
 - [ ] Testes unitários, de integração e de protocolo MCP passando.
 - [ ] CI verde no GitHub Actions, GitLab CI e Bitbucket Pipelines.
-- [ ] README, `docs/architecture.md`, `docs/security.md` e ADRs publicados.
-- [ ] Tokens nunca aparecem em logs, respostas ou banco.
+- [ ] README, `docs/architecture.md`, `docs/security.md`, `docs/remote-setup.md` e ADRs publicados.
+- [ ] Tokens nunca aparecem em logs, respostas ou banco. O servidor remoto não guarda token nenhum e isola as requisições de usuários diferentes.
