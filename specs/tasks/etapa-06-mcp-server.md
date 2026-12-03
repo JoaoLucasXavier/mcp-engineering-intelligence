@@ -8,7 +8,7 @@
 
 > Antes de começar, use a skill `mcp-tool` (Claude Code) ou leia `.claude/skills/mcp-tool/SKILL.md`. Ela define o padrão de arquivo de tool usado em toda esta etapa.
 
-- [ ] **T6.1 — Logger e envelope de resposta**
+- [x] **T6.1 — Logger e envelope de resposta**
   - **Objetivo:** infraestrutura comum a todos os handlers.
   - **Arquivos:** `src/infrastructure/logging/logger.ts`, `src/mcp/response.ts`, `tests/unit/mcp/response.test.ts`.
   - **Spec:** 02-mcp-contracts §2; 05-security §5.
