@@ -1,0 +1,56 @@
+2026-11-25T09:01:00.0000000Z ##[group]Run pnpm run test
+2026-11-25T09:01:00.0010000Z pnpm run test
+2026-11-25T09:01:00.0020000Z env:
+2026-11-25T09:01:00.0030000Z   GITHUB_TOKEN: ghp_FAKEfakeFAKEfakeFAKEfakeFAKEfake0002
+2026-11-25T09:01:00.0040000Z ##[endgroup]
+2026-11-25T09:02:01.0000000Z  ✓ tests/unit/module-01.test.ts (4 tests) 3ms
+2026-11-25T09:02:02.0000000Z  ✓ tests/unit/module-02.test.ts (4 tests) 6ms
+2026-11-25T09:02:03.0000000Z  ✓ tests/unit/module-03.test.ts (4 tests) 9ms
+2026-11-25T09:02:04.0000000Z  ✓ tests/unit/module-04.test.ts (4 tests) 12ms
+2026-11-25T09:02:05.0000000Z  ✓ tests/unit/module-05.test.ts (4 tests) 15ms
+2026-11-25T09:02:06.0000000Z  ✓ tests/unit/module-06.test.ts (4 tests) 18ms
+2026-11-25T09:02:07.0000000Z  ✓ tests/unit/module-07.test.ts (4 tests) 21ms
+2026-11-25T09:02:08.0000000Z  ✓ tests/unit/module-08.test.ts (4 tests) 24ms
+2026-11-25T09:02:09.0000000Z  ✓ tests/unit/module-09.test.ts (4 tests) 27ms
+2026-11-25T09:02:10.0000000Z  ✓ tests/unit/module-10.test.ts (4 tests) 30ms
+2026-11-25T09:02:11.0000000Z  ✓ tests/unit/module-11.test.ts (4 tests) 33ms
+2026-11-25T09:02:12.0000000Z  ✓ tests/unit/module-12.test.ts (4 tests) 36ms
+2026-11-25T09:02:13.0000000Z  ✓ tests/unit/module-13.test.ts (4 tests) 39ms
+2026-11-25T09:02:14.0000000Z  ✓ tests/unit/module-14.test.ts (4 tests) 42ms
+2026-11-25T09:02:15.0000000Z  ✓ tests/unit/module-15.test.ts (4 tests) 45ms
+2026-11-25T09:02:16.0000000Z  ✓ tests/unit/module-16.test.ts (4 tests) 48ms
+2026-11-25T09:02:17.0000000Z  ✓ tests/unit/module-17.test.ts (4 tests) 51ms
+2026-11-25T09:02:18.0000000Z  ✓ tests/unit/module-18.test.ts (4 tests) 54ms
+2026-11-25T09:02:19.0000000Z  ✓ tests/unit/module-19.test.ts (4 tests) 57ms
+2026-11-25T09:02:20.0000000Z  ✓ tests/unit/module-20.test.ts (4 tests) 60ms
+2026-11-25T09:02:21.0000000Z  ✓ tests/unit/module-21.test.ts (4 tests) 63ms
+2026-11-25T09:02:22.0000000Z  ✓ tests/unit/module-22.test.ts (4 tests) 66ms
+2026-11-25T09:02:23.0000000Z  ✓ tests/unit/module-23.test.ts (4 tests) 69ms
+2026-11-25T09:02:24.0000000Z  ✓ tests/unit/module-24.test.ts (4 tests) 72ms
+2026-11-25T09:02:25.0000000Z  ✓ tests/unit/module-25.test.ts (4 tests) 75ms
+2026-11-25T09:02:26.0000000Z  ✓ tests/unit/module-26.test.ts (4 tests) 78ms
+2026-11-25T09:02:27.0000000Z  ✓ tests/unit/module-27.test.ts (4 tests) 81ms
+2026-11-25T09:02:28.0000000Z  ✓ tests/unit/module-28.test.ts (4 tests) 84ms
+2026-11-25T09:02:29.0000000Z  ✓ tests/unit/module-29.test.ts (4 tests) 87ms
+2026-11-25T09:02:30.0000000Z  ✓ tests/unit/module-30.test.ts (4 tests) 90ms
+2026-11-25T09:03:00.0000000Z  FAIL  tests/integration/payment-client.test.ts > retries on 503
+2026-11-25T09:03:00.0010000Z AssertionError: expected 2 calls, received 3
+2026-11-25T09:03:00.0020000Z  ❯ tests/integration/payment-client.test.ts:48:23
+2026-11-25T09:03:00.0030000Z Debug: Authorization: Bearer ghp_FAKEfakeFAKEfakeFAKEfakeFAKEfake0003
+2026-11-25T09:03:00.0040000Z Test Files  1 failed | 30 passed (31)
+2026-11-25T09:03:00.0050000Z ##[error]Process completed with exit code 1.
+2026-11-25T09:03:01.0000000Z Post job cleanup step 1
+2026-11-25T09:03:02.0000000Z Post job cleanup step 2
+2026-11-25T09:03:03.0000000Z Post job cleanup step 3
+2026-11-25T09:03:04.0000000Z Post job cleanup step 4
+2026-11-25T09:03:05.0000000Z Post job cleanup step 5
+2026-11-25T09:03:06.0000000Z Post job cleanup step 6
+2026-11-25T09:03:07.0000000Z Post job cleanup step 7
+2026-11-25T09:03:08.0000000Z Post job cleanup step 8
+2026-11-25T09:03:09.0000000Z Post job cleanup step 9
+2026-11-25T09:03:10.0000000Z Post job cleanup step 10
+2026-11-25T09:03:11.0000000Z Post job cleanup step 11
+2026-11-25T09:03:12.0000000Z Post job cleanup step 12
+2026-11-25T09:03:13.0000000Z Post job cleanup step 13
+2026-11-25T09:03:14.0000000Z Post job cleanup step 14
+2026-11-25T09:03:15.0000000Z Post job cleanup step 15

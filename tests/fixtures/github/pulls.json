@@ -1,0 +1,212 @@
+[
+  {
+    "url": "https://api.github.com/repos/acme/widgets/pulls/42",
+    "id": 3000042,
+    "node_id": "PR_kwDO00042",
+    "html_url": "https://github.com/acme/widgets/pull/42",
+    "diff_url": "https://github.com/acme/widgets/pull/42.diff",
+    "patch_url": "https://github.com/acme/widgets/pull/42.patch",
+    "issue_url": "https://api.github.com/repos/acme/widgets/issues/42",
+    "number": 42,
+    "state": "open",
+    "locked": false,
+    "title": "Add retry to payment client",
+    "user": {
+      "login": "octo-alice",
+      "id": 1000,
+      "node_id": "U_kgDO0000",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1000?v=4",
+      "html_url": "https://github.com/octo-alice",
+      "type": "User",
+      "site_admin": false
+    },
+    "body": "Adds retries.\n\nCloses #7",
+    "created_at": "2026-11-10T08:00:00Z",
+    "updated_at": "2026-11-24T16:45:00Z",
+    "closed_at": null,
+    "merged_at": null,
+    "merge_commit_sha": null,
+    "assignee": null,
+    "assignees": [],
+    "requested_reviewers": [],
+    "labels": [],
+    "milestone": null,
+    "draft": false,
+    "head": {
+      "label": "acme:feature/payment-retry",
+      "ref": "feature/payment-retry",
+      "sha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+      "user": {
+        "login": "acme",
+        "id": 999,
+        "type": "Organization"
+      },
+      "repo": {
+        "id": 777,
+        "name": "widgets",
+        "full_name": "acme/widgets",
+        "private": false,
+        "html_url": "https://github.com/acme/widgets"
+      }
+    },
+    "base": {
+      "label": "acme:main",
+      "ref": "main",
+      "sha": "0f1e2d3c4b5a69788796a5b4c3d2e1f0a9b8c7d6",
+      "user": {
+        "login": "acme",
+        "id": 999,
+        "type": "Organization"
+      },
+      "repo": {
+        "id": 777,
+        "name": "widgets",
+        "full_name": "acme/widgets",
+        "private": false,
+        "html_url": "https://github.com/acme/widgets"
+      }
+    },
+    "author_association": "MEMBER",
+    "auto_merge": null
+  },
+  {
+    "url": "https://api.github.com/repos/acme/widgets/pulls/43",
+    "id": 3000043,
+    "node_id": "PR_kwDO00043",
+    "html_url": "https://github.com/acme/widgets/pull/43",
+    "diff_url": "https://github.com/acme/widgets/pull/43.diff",
+    "patch_url": "https://github.com/acme/widgets/pull/43.patch",
+    "issue_url": "https://api.github.com/repos/acme/widgets/issues/43",
+    "number": 43,
+    "state": "open",
+    "locked": false,
+    "title": "WIP: new onboarding flow",
+    "user": {
+      "login": "octo-bob",
+      "id": 1001,
+      "node_id": "U_kgDO0001",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1001?v=4",
+      "html_url": "https://github.com/octo-bob",
+      "type": "User",
+      "site_admin": false
+    },
+    "body": null,
+    "created_at": "2026-11-22T10:00:00Z",
+    "updated_at": "2026-11-24T09:00:00Z",
+    "closed_at": null,
+    "merged_at": null,
+    "merge_commit_sha": null,
+    "assignee": null,
+    "assignees": [],
+    "requested_reviewers": [],
+    "labels": [],
+    "milestone": null,
+    "draft": true,
+    "head": {
+      "label": "acme:feature/onboarding",
+      "ref": "feature/onboarding",
+      "sha": "b2c3d4e5f60718293a4b5c6d7e8f901234567890",
+      "user": {
+        "login": "acme",
+        "id": 999,
+        "type": "Organization"
+      },
+      "repo": {
+        "id": 777,
+        "name": "widgets",
+        "full_name": "acme/widgets",
+        "private": false,
+        "html_url": "https://github.com/acme/widgets"
+      }
+    },
+    "base": {
+      "label": "acme:main",
+      "ref": "main",
+      "sha": "0f1e2d3c4b5a69788796a5b4c3d2e1f0a9b8c7d6",
+      "user": {
+        "login": "acme",
+        "id": 999,
+        "type": "Organization"
+      },
+      "repo": {
+        "id": 777,
+        "name": "widgets",
+        "full_name": "acme/widgets",
+        "private": false,
+        "html_url": "https://github.com/acme/widgets"
+      }
+    },
+    "author_association": "MEMBER",
+    "auto_merge": null
+  },
+  {
+    "url": "https://api.github.com/repos/acme/widgets/pulls/44",
+    "id": 3000044,
+    "node_id": "PR_kwDO00044",
+    "html_url": "https://github.com/acme/widgets/pull/44",
+    "diff_url": "https://github.com/acme/widgets/pull/44.diff",
+    "patch_url": "https://github.com/acme/widgets/pull/44.patch",
+    "issue_url": "https://api.github.com/repos/acme/widgets/issues/44",
+    "number": 44,
+    "state": "open",
+    "locked": false,
+    "title": "Bump lodash from 4.17.20 to 4.17.21",
+    "user": {
+      "login": "dependabot[bot]",
+      "id": 1005,
+      "node_id": "U_kgDO0005",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1005?v=4",
+      "html_url": "https://github.com/dependabot[bot]",
+      "type": "User",
+      "site_admin": false
+    },
+    "body": null,
+    "created_at": "2026-11-24T07:00:00Z",
+    "updated_at": "2026-11-24T07:05:00Z",
+    "closed_at": null,
+    "merged_at": null,
+    "merge_commit_sha": null,
+    "assignee": null,
+    "assignees": [],
+    "requested_reviewers": [],
+    "labels": [],
+    "milestone": null,
+    "draft": false,
+    "head": {
+      "label": "acme:dependabot/npm_and_yarn/lodash-4.17.21",
+      "ref": "dependabot/npm_and_yarn/lodash-4.17.21",
+      "sha": "c3d4e5f60718293a4b5c6d7e8f90123456789012",
+      "user": {
+        "login": "acme",
+        "id": 999,
+        "type": "Organization"
+      },
+      "repo": {
+        "id": 777,
+        "name": "widgets",
+        "full_name": "acme/widgets",
+        "private": false,
+        "html_url": "https://github.com/acme/widgets"
+      }
+    },
+    "base": {
+      "label": "acme:main",
+      "ref": "main",
+      "sha": "0f1e2d3c4b5a69788796a5b4c3d2e1f0a9b8c7d6",
+      "user": {
+        "login": "acme",
+        "id": 999,
+        "type": "Organization"
+      },
+      "repo": {
+        "id": 777,
+        "name": "widgets",
+        "full_name": "acme/widgets",
+        "private": false,
+        "html_url": "https://github.com/acme/widgets"
+      }
+    },
+    "author_association": "MEMBER",
+    "auto_merge": null
+  }
+]

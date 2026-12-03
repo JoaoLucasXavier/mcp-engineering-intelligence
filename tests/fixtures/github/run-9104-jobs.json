@@ -1,0 +1,131 @@
+{
+  "total_count": 3,
+  "jobs": [
+    {
+      "id": 70001,
+      "run_id": 9104,
+      "run_url": "https://api.github.com/repos/acme/widgets/actions/runs/9104",
+      "node_id": "CR_kwDO70001",
+      "head_sha": "e5f60718293a4b5c6d7e8f901234567890123456",
+      "url": "https://api.github.com/repos/acme/widgets/actions/jobs/70001",
+      "html_url": "https://github.com/acme/widgets/actions/runs/9104/job/70001",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-11-25T09:00:30Z",
+      "completed_at": "2026-11-25T09:07:00Z",
+      "name": "build",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-25T09:01:00Z",
+          "completed_at": "2026-11-25T09:06:00Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-25T09:01:00Z",
+          "completed_at": "2026-11-25T09:06:00Z"
+        },
+        {
+          "name": "Build",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-25T09:01:00Z",
+          "completed_at": "2026-11-25T09:06:00Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/acme/widgets/check-runs/70001",
+      "labels": ["ubuntu-latest"],
+      "runner_name": "GitHub Actions 12",
+      "workflow_name": "CI",
+      "head_branch": "main"
+    },
+    {
+      "id": 70002,
+      "run_id": 9104,
+      "run_url": "https://api.github.com/repos/acme/widgets/actions/runs/9104",
+      "node_id": "CR_kwDO70002",
+      "head_sha": "e5f60718293a4b5c6d7e8f901234567890123456",
+      "url": "https://api.github.com/repos/acme/widgets/actions/jobs/70002",
+      "html_url": "https://github.com/acme/widgets/actions/runs/9104/job/70002",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-11-25T09:00:30Z",
+      "completed_at": "2026-11-25T09:07:00Z",
+      "name": "test (node 24)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-25T09:01:00Z",
+          "completed_at": "2026-11-25T09:06:00Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-25T09:01:00Z",
+          "completed_at": "2026-11-25T09:06:00Z"
+        },
+        {
+          "name": "Install",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-25T09:01:00Z",
+          "completed_at": "2026-11-25T09:06:00Z"
+        },
+        {
+          "name": "Run tests",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 4,
+          "started_at": "2026-11-25T09:01:00Z",
+          "completed_at": "2026-11-25T09:06:00Z"
+        },
+        {
+          "name": "Upload coverage",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 5,
+          "started_at": "2026-11-25T09:01:00Z",
+          "completed_at": "2026-11-25T09:06:00Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/acme/widgets/check-runs/70002",
+      "labels": ["ubuntu-latest"],
+      "runner_name": "GitHub Actions 12",
+      "workflow_name": "CI",
+      "head_branch": "main"
+    },
+    {
+      "id": 70003,
+      "run_id": 9104,
+      "run_url": "https://api.github.com/repos/acme/widgets/actions/runs/9104",
+      "node_id": "CR_kwDO70003",
+      "head_sha": "e5f60718293a4b5c6d7e8f901234567890123456",
+      "url": "https://api.github.com/repos/acme/widgets/actions/jobs/70003",
+      "html_url": "https://github.com/acme/widgets/actions/runs/9104/job/70003",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-11-25T09:00:30Z",
+      "completed_at": "2026-11-25T09:07:00Z",
+      "name": "lint",
+      "steps": [],
+      "check_run_url": "https://api.github.com/repos/acme/widgets/check-runs/70003",
+      "labels": ["ubuntu-latest"],
+      "runner_name": "GitHub Actions 12",
+      "workflow_name": "CI",
+      "head_branch": "main"
+    }
+  ]
+}
