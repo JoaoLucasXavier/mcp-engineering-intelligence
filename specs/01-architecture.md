@@ -108,16 +108,25 @@ interface CodeHostGateway {
 }
 
 interface IntelligenceStore {
-  upsertRepository(repo: RepositoryRef): Promise<number>;
-  saveSync(result: SyncPayload): Promise<SyncRun>;        // transação única
+  upsertRepository(repo: RepositoryRef, details?: RepositoryDetails): Promise<number>;
+  startSync(repositoryId: number, scope: SyncScope): Promise<number>;   // sync_runs 'running'
+  saveSync(payload: SyncPayload): Promise<SavedSync>;     // transação única; { syncRun, snapshotId }
+  failSync(syncRunId: number, error: { code: ErrorCode; message: string }): Promise<void>;
   getLatestSnapshots(repo: RepositoryRef, limit: number): Promise<RepositorySnapshot[]>;
-  getHistory(repo: RepositoryRef, range: DateRange): Promise<RepositoryHistory>;
+  getHistory(repo: RepositoryRef, range: DateRange, limit: number): Promise<RepositoryHistory>;
   getRecentPipelineRuns(repo: RepositoryRef, branch: string, limit: number): Promise<PipelineRun[]>;
   listRepositories(): Promise<RepositorySummary[]>;
 }
 
 interface Clock { now(): Date }   // permite testes determinísticos de idade/staleness
+interface Logger { debug/info/warn/error(message: string, context?: Record<string, unknown>): void }
 ```
+
+Refinamentos do `IntelligenceStore` (T3.1):
+- `startSync`/`failSync` cobrem os passos 2 e 5 do fluxo de sincronização ([03-data-model.md](03-data-model.md) §5), que ficam fora da transação de dados.
+- Em `SyncPayload`, cada coleção (`issues`, `pullRequests`, `pipelineRuns`) é opcional: `undefined` significa "não buscada" (fora do `scope` ou falhou num sync `partial`) e não altera as linhas guardadas. O snapshot chega já calculado pelo domínio (`buildSnapshot`).
+- `saveSync` devolve também o `snapshotId`, exigido pela resposta de `sync_repository`.
+- `getHistory` recebe `limit`, o parâmetro de `get_repository_history`.
 
 O caso de uso recebe um `GatewayRegistry` (mapa `provider → CodeHostGateway`) e escolhe o adapter pelo `RepositoryRef.provider`.
 

@@ -109,6 +109,30 @@ export interface RepositorySnapshot {
 
 export type SnapshotMetric = Exclude<keyof RepositorySnapshot, 'takenAt'>;
 
+/** What a sync fetches (02-mcp-contracts §3.6). */
+export type SyncScope = 'all' | 'issues' | 'pull_requests' | 'pipelines';
+
+/** `partial`: some collection failed and the others were saved. */
+export type SyncStatus = 'running' | 'success' | 'partial' | 'failed';
+
+/** One execution of `sync_repository` (03-data-model §4, `sync_runs`). */
+export interface SyncRun {
+  id: number;
+  scope: SyncScope;
+  status: SyncStatus;
+  startedAt: string;
+  finishedAt: string | null;
+  durationMs: number | null;
+  issuesCount: number;
+  pullRequestsCount: number;
+  pipelineRunsCount: number;
+  apiCalls: number;
+  rateLimitRemaining: number | null;
+  errorCode: string | null;
+  /** Sanitized: never carries secrets. */
+  errorMessage: string | null;
+}
+
 export interface SnapshotChange {
   metric: SnapshotMetric;
   before: number | null;
