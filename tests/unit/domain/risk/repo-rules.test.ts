@@ -8,13 +8,7 @@ import {
   r06OpenPullRequestGrowth,
 } from '../../../../src/domain/risk/rules.js';
 import type { RuleOutcome } from '../../../../src/domain/risk/types.js';
-import {
-  aPipelineRun,
-  anIssue,
-  daysAgo,
-  NOW,
-  THRESHOLDS,
-} from '../../../support/domain-builders.js';
+import { aPipelineRun, anIssue, daysAgo, NOW, THRESHOLDS } from '../../../support/builders.js';
 
 const findingsOf = (outcome: RuleOutcome) => {
   if (outcome.status !== 'evaluated') throw new Error(`skipped: ${outcome.reason}`);

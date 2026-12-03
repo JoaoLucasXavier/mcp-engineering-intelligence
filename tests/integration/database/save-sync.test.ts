@@ -10,13 +10,7 @@ import type {
 import { DomainError } from '../../../src/domain/errors.js';
 import type { RepositoryRef } from '../../../src/domain/repository-ref.js';
 import { buildSnapshot, diffSnapshots } from '../../../src/domain/snapshot.js';
-import {
-  aPipelineRun,
-  aPullRequest,
-  anIssue,
-  NOW,
-  THRESHOLDS,
-} from '../../support/domain-builders.js';
+import { aPipelineRun, aPullRequest, anIssue, NOW, THRESHOLDS } from '../../support/builders.js';
 import { MINUTE } from '../../support/fake-clock.js';
 import { createStoreFixture, type StoreFixture } from '../../support/store-fixture.js';
 

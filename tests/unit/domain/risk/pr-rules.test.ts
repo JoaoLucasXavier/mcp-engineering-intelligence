@@ -9,7 +9,7 @@ import {
   r03Stale,
   r07Large,
 } from '../../../../src/domain/risk/rules.js';
-import { aPullRequest, daysAgo, NOW, THRESHOLDS } from '../../../support/domain-builders.js';
+import { aPullRequest, daysAgo, NOW, THRESHOLDS } from '../../../support/builders.js';
 
 const failing = aPullRequest({
   checks: {

@@ -14,7 +14,7 @@ import {
   daysAgo,
   NOW,
   THRESHOLDS,
-} from '../../../support/domain-builders.js';
+} from '../../../support/builders.js';
 
 const finding = (
   level: RiskLevel,
