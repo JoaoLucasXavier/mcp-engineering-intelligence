@@ -62,6 +62,28 @@ export function liveMetadata(
   };
 }
 
+/** Whether local data taken at `takenAt` is older than DATA_STALE_AFTER_MINUTES. */
+export const isStale = (takenAt: string, now: Date, staleAfterMinutes: number): boolean =>
+  now.getTime() - Date.parse(takenAt) > staleAfterMinutes * 60_000;
+
+/** Metadata of a response read from SQLite: `fetchedAt` is when the data came from the provider. */
+export function localMetadata(
+  ref: RepositoryRef,
+  fetchedAt: string,
+  now: Date,
+  staleAfterMinutes: number,
+): ResultMetadata {
+  return {
+    provider: ref.provider,
+    repository: ref.path,
+    source: 'local',
+    fetchedAt,
+    stale: isStale(fetchedAt, now, staleAfterMinutes),
+    truncated: false,
+    untrustedFields: [],
+  };
+}
+
 /** True when `sanitize` cut any of the texts. */
 export const anyTruncated = (texts: readonly string[]): boolean =>
   texts.some((text) => text.endsWith(TRUNCATION_MARKER));

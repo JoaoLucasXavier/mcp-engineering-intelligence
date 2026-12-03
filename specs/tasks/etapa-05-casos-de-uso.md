@@ -38,7 +38,7 @@
   - **Aceite:** segue a ordem do fluxo (sync run → busca → `saveSync`); respeita `scope`; `CAPABILITY_NOT_SUPPORTED` em uma coleção gera `status: "partial"` com `warnings`; falha total gera `failed` e registra o erro no store; retorna `diffFromPrevious` usando `diffSnapshots`.
   - **Depende de:** T5.1
 
-- [ ] **T5.6 — `GetRepositoryHistory`**
+- [x] **T5.6 — `GetRepositoryHistory`**
   - **Arquivos:** `src/application/use-cases/get-repository-history.ts`, testes.
   - **Spec:** 02-mcp-contracts §2 (`stale`), §3.7.
   - **Aceite:** padrões de datas aplicados; `NO_LOCAL_DATA` quando vazio; `metadata.source = "local"` e `stale` calculado com `DATA_STALE_AFTER_MINUTES`.
