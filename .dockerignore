@@ -1,0 +1,20 @@
+# Only package.json, pnpm-lock.yaml, tsconfig*.json and src/ are needed to build.
+.git
+.github
+.gitlab-ci.yml
+bitbucket-pipelines.yml
+.claude
+node_modules
+.pnpm-store
+dist
+coverage
+data
+tests
+specs
+docs
+*.md
+.env
+.env.*
+*.log
+*.db
+*.db-*
