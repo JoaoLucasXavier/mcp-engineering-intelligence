@@ -13,7 +13,7 @@
   - **Aceite:** interface com os 5 métodos e os tipos de filtro (`IssueFilter`, `PullRequestFilter`, `PipelineFilter`); `GatewayRegistry.get(provider)` lança `AUTH_ERROR` com hint quando o provedor não está configurado.
   - **Depende de:** T2.1
 
-- [ ] **T4.2 — `http-client.ts`**
+- [x] **T4.2 — `http-client.ts`**
   - **Objetivo:** wrapper de `fetch` com timeout, retry, paginação e mapeamento de erros.
   - **Arquivos:** `src/infrastructure/http/http-client.ts`, `tests/integration/http/http-client.test.ts`.
   - **Spec:** 05-security §4.
