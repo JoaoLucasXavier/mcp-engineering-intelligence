@@ -27,7 +27,7 @@
   - **Aceite:** `upsertRepository` idempotente; `startSync`/`finishSync`/`failSync`; sync `running` há mais de 10 min é marcado `failed`; um segundo sync concorrente (< 10 min) lança `STORAGE_ERROR`; `listRepositories` retorna `last_synced_at`.
   - **Depende de:** T3.1, T3.2
 
-- [ ] **T3.4 — Store: `saveSync` transacional**
+- [x] **T3.4 — Store: `saveSync` transacional**
   - **Objetivo:** persistir issues, PRs, runs e snapshot em uma única transação.
   - **Arquivos:** `src/infrastructure/database/sqlite-store.ts`, testes de integração.
   - **Spec:** 03-data-model §5 (passo 4), §1 (o que não armazenar).
