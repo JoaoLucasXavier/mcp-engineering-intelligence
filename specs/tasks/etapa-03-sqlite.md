@@ -13,7 +13,7 @@
   - **Aceite:** interface `IntelligenceStore` e tipos auxiliares (`SyncPayload`, `RepositoryHistory`, `DateRange`, `RepositorySummary`) definidos; também `Clock` e `Logger` (interface mínima `info/warn/error/debug`); sem implementação.
   - **Depende de:** T2.6
 
-- [ ] **T3.2 — Conexão e runner de migrations**
+- [x] **T3.2 — Conexão e runner de migrations**
   - **Objetivo:** abrir o banco com PRAGMAs corretos e aplicar migrations em ordem.
   - **Arquivos:** `src/infrastructure/database/sqlite.ts`, `src/infrastructure/database/migrations/001_init.sql`, script `db:migrate` e `postbuild` (copia `.sql` para `dist/`), `tests/integration/database/migrations.test.ts`.
   - **Spec:** 03-data-model §2–4.

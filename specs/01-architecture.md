@@ -66,6 +66,7 @@ mcp-engineering-intelligence/
 │   │   │   └── bitbucket/        # bitbucket.gateway.ts + bitbucket.mapper.ts
 │   │   ├── database/
 │   │   │   ├── sqlite.ts         # Conexão + PRAGMAs + runner de migrations
+│   │   │   ├── migrate.ts        # CLI de `pnpm run db:migrate`
 │   │   │   ├── migrations/       # 001_init.sql, 002_...sql
 │   │   │   └── sqlite-store.ts   # Implementa IntelligenceStore
 │   │   └── logging/logger.ts     # Pino → stderr, com redact
