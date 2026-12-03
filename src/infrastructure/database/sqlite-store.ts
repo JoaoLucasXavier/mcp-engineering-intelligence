@@ -1,11 +1,23 @@
 // SQLite implementation of the IntelligenceStore port (03-data-model §5).
 // Rows never leave this file: every read is mapped to a domain type.
-import type { Clock, RepositoryDetails, RepositorySummary } from '../../application/ports.js';
+import type {
+  Clock,
+  RepositoryDetails,
+  RepositorySummary,
+  SavedSync,
+  SyncPayload,
+} from '../../application/ports.js';
 import type { SyncRun, SyncScope, SyncStatus } from '../../domain/entities.js';
 import { DomainError, type ErrorCode } from '../../domain/errors.js';
 import { createRepositoryRef, type RepositoryRef } from '../../domain/repository-ref.js';
 import { sanitize } from '../../domain/sanitize.js';
 import type { SqliteDatabase } from './sqlite.js';
+import {
+  insertSnapshot,
+  saveIssues,
+  savePipelineRuns,
+  savePullRequests,
+} from './sqlite-sync-writer.js';
 
 /** A `running` sync older than this belongs to a process that died (03-data-model §5). */
 export const STALE_SYNC_MS = 10 * 60 * 1000;
@@ -157,6 +169,42 @@ export class SqliteStore {
   /** Finishes a running sync and updates `repositories.last_synced_at`. */
   finishSync(syncRunId: number, outcome: SyncOutcome): Promise<SyncRun> {
     return storage(() => this.db.transaction(() => this.finishRunning(syncRunId, outcome))());
+  }
+
+  /**
+   * Saves the fetched collections, the snapshot and the sync outcome in one
+   * transaction: any error rolls everything back and leaves the sync
+   * `running`, for the caller to `failSync`. Collections left `undefined`
+   * were not fetched and keep their stored rows.
+   */
+  saveSync(payload: SyncPayload): Promise<SavedSync> {
+    return storage(() =>
+      this.db.transaction((): SavedSync => {
+        const repositoryId = this.runningSync(payload.syncRunId).repository_id;
+        const syncedAt = this.nowIso();
+        const { issues, pullRequests, pipelineRuns } = payload;
+
+        if (issues) saveIssues(this.db, repositoryId, issues, syncedAt);
+        if (pullRequests) savePullRequests(this.db, repositoryId, pullRequests, syncedAt);
+        if (pipelineRuns) savePipelineRuns(this.db, repositoryId, pipelineRuns, syncedAt);
+        const snapshotId = insertSnapshot(
+          this.db,
+          repositoryId,
+          payload.syncRunId,
+          payload.snapshot,
+        );
+
+        const syncRun = this.finishRunning(payload.syncRunId, {
+          status: payload.status,
+          issuesCount: issues?.length ?? 0,
+          pullRequestsCount: pullRequests?.length ?? 0,
+          pipelineRunsCount: pipelineRuns?.length ?? 0,
+          apiCalls: payload.apiCalls,
+          rateLimitRemaining: payload.rateLimitRemaining,
+        });
+        return { syncRun, snapshotId };
+      })(),
+    );
   }
 
   /**
