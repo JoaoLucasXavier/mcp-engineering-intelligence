@@ -23,7 +23,7 @@
   - **Aceite:** `resources/list`, `resources/templates/list`, `resources/read` de cada URI (incluindo path GitLab com `%2F`); `prompts/list` com 4 prompts; `prompts/get` válido e com argumento faltando.
   - **Depende de:** T7.1
 
-- [ ] **T7.4 — Smoke test stdio**
+- [x] **T7.4 — Smoke test stdio**
   - **Arquivos:** `tests/contract/stdio-smoke.test.ts`.
   - **Aceite:** inicia `node dist/index.js` com env de teste (allowlist e token falsos, DB temporário), conecta via `StdioClientTransport`, executa `tools/list` e encerra; garante que **nada além de JSON-RPC** sai em stdout. O `verify` executa o build antes dos testes.
   - **Depende de:** T7.2
