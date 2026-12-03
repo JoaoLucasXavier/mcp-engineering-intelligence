@@ -6,7 +6,7 @@
 
 ---
 
-- [ ] **T3.1 — Port `IntelligenceStore`**
+- [x] **T3.1 — Port `IntelligenceStore`**
   - **Objetivo:** definir a interface de persistência usada pelos casos de uso.
   - **Arquivos:** `src/application/ports.ts`.
   - **Spec:** 01-architecture §3.
