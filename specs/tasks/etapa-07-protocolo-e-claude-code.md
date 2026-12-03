@@ -28,7 +28,7 @@
   - **Aceite:** inicia `node dist/index.js` com env de teste (allowlist e token falsos, DB temporário), conecta via `StdioClientTransport`, executa `tools/list` e encerra; garante que **nada além de JSON-RPC** sai em stdout. O `verify` executa o build antes dos testes.
   - **Depende de:** T7.2
 
-- [ ] **T7.5 — Dockerfile**
+- [x] **T7.5 — Dockerfile**
   - **Arquivos:** `Dockerfile`, `.dockerignore`.
   - **Aceite:** multi-stage (`node:24-bookworm-slim`); usuário não-root; só `dist/` + dependências de produção; volume `/app/data`; `docker run -i --rm -e REPOSITORIES=... -e GITHUB_TOKEN=... -v ./data:/app/data <img>` responde a `tools/list`; imagem sem `.env` nem testes.
   - **Depende de:** T7.4
