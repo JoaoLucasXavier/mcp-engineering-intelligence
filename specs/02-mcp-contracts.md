@@ -209,6 +209,8 @@ Todos com `mimeType: application/json` e leitura apenas do SQLite/config. Não c
 | `engineering://repository/{provider}/{path}/sync-history` | Últimas 20 execuções de sync (status, duração, contagens, erro) |
 | `engineering://policies/release-readiness` | Regras R01–R07, níveis e thresholds **efetivos** (lidos da config) |
 
+O corpo de cada resource usa o envelope das tools: `{ success: true, data, metadata }`. Os resources por repositório trazem o `metadata` completo (§2, `source: "local"`, `stale`); os globais trazem `{ source: "local" | "config", fetchedAt }`. Erros (`REPOSITORY_NOT_ALLOWED`, `VALIDATION_ERROR`, `NO_LOCAL_DATA` em `summary`/`metrics` antes do primeiro sync) voltam como o envelope de erro dentro do conteúdo, em vez de erro JSON-RPC. `sync-history` sem execuções devolve lista vazia.
+
 `{path}` usa o caminho do repositório com `/` codificado como `%2F` (ex.: `engineering://repository/gitlab/group%2Fsub%2Fproj/summary`). Os três resources por repositório são `ResourceTemplate` com `list` que enumera a allowlist.
 
 ## 5. Prompts (4)

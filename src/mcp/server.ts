@@ -7,8 +7,15 @@ import type { GetPipelineFailureSummary } from '../application/use-cases/get-pip
 import type { GetPullRequestDetails } from '../application/use-cases/get-pull-request-details.js';
 import type { GetRepositoryHistory } from '../application/use-cases/get-repository-history.js';
 import type { ListPipelineRuns } from '../application/use-cases/list-pipeline-runs.js';
+import type { ReadLocalResources } from '../application/use-cases/read-local-resources.js';
 import type { SearchIssues } from '../application/use-cases/search-issues.js';
 import type { SyncRepository } from '../application/use-cases/sync-repository.js';
+import type { RepositoryRef } from '../domain/repository-ref.js';
+import { registerReleasePolicyResource } from './resources/release-policy.js';
+import { registerRepositoriesResource } from './resources/repositories.js';
+import { registerRepositoryMetricsResource } from './resources/repository-metrics.js';
+import { registerRepositorySummaryResource } from './resources/repository-summary.js';
+import { registerRepositorySyncHistoryResource } from './resources/repository-sync-history.js';
 import { registerAnalyzeReleaseReadiness } from './tools/analyze-release-readiness.js';
 import { registerGetPipelineFailureSummary } from './tools/get-pipeline-failure-summary.js';
 import { registerGetPullRequestDetails } from './tools/get-pull-request-details.js';
@@ -31,6 +38,10 @@ export interface UseCases {
 
 export interface ServerDeps {
   useCases: UseCases;
+  /** Local reads behind the resources. */
+  resources: ReadLocalResources;
+  /** REPOSITORIES, enumerated by the per-repository resource templates. */
+  allowlist: readonly RepositoryRef[];
   logger: Logger;
 }
 
@@ -48,5 +59,11 @@ export function createServer(deps: ServerDeps): McpServer {
   registerAnalyzeReleaseReadiness(server, deps);
   registerSyncRepository(server, deps);
   registerGetRepositoryHistory(server, deps);
+
+  registerRepositoriesResource(server, deps);
+  registerRepositorySummaryResource(server, deps);
+  registerRepositoryMetricsResource(server, deps);
+  registerRepositorySyncHistoryResource(server, deps);
+  registerReleasePolicyResource(server, deps);
   return server;
 }

@@ -1,20 +1,18 @@
-import { Client } from '@modelcontextprotocol/client';
-import { InMemoryTransport } from '@modelcontextprotocol/server';
 import { describe, expect, it } from 'vitest';
-import { createServer, SERVER_INFO, type UseCases } from '../../../src/mcp/server.js';
+import { SERVER_INFO } from '../../../src/mcp/server.js';
+import { connectClient } from '../../support/mcp-client.js';
 import { MemoryLogger } from '../../support/memory-logger.js';
+import { makeDeps } from '../../support/use-case-deps.js';
 
 describe('createServer', () => {
   it('builds a server that a client can initialize without stdio', async () => {
-    const server = createServer({ logger: new MemoryLogger(), useCases: {} as UseCases });
-    const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
-    const client = new Client({ name: 'test', version: '1.0.0' });
-
-    await server.connect(serverTransport);
-    await client.connect(clientTransport);
+    const { client, close } = await connectClient({ ...makeDeps(), logger: new MemoryLogger() });
 
     expect(client.getServerVersion()).toMatchObject(SERVER_INFO);
-    await client.close();
-    await server.close();
+    expect(client.getServerCapabilities()).toMatchObject({
+      tools: {},
+      resources: {},
+    });
+    await close();
   });
 });
