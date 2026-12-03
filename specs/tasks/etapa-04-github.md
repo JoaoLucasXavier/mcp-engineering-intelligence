@@ -38,7 +38,7 @@
   - **Aceite:** endpoints fixos (`/repos/{owner}/{repo}/issues`, `/pulls`, `/pulls/{n}`, `/pulls/{n}/reviews`, `/commits/{sha}/check-runs`, `/commits/{sha}/status`); filtro de labels e `assignee=none` repassados à API; respeita `limit`; aprovação = última review de cada revisor é `APPROVED` e nenhuma está em `CHANGES_REQUESTED`; testes com fetch falso roteado para fixtures.
   - **Depende de:** T4.1, T4.2, T4.4
 
-- [ ] **T4.6 — Gateway GitHub: pipelines**
+- [x] **T4.6 — Gateway GitHub: pipelines**
   - **Objetivo:** implementar `listPipelineRuns` e `getPipelineFailure`.
   - **Arquivos:** `src/infrastructure/providers/github/github.gateway.ts`, testes de integração.
   - **Spec:** 02-mcp-contracts §3.3–3.4.

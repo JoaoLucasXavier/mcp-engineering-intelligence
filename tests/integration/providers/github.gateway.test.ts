@@ -5,6 +5,7 @@ import { REDACTED } from '../../../src/domain/sanitize.js';
 import {
   API,
   GITHUB_ROUTES,
+  LOG_FIXTURE_TOKEN,
   makeGithubGateway,
   REPO,
   SHA,
@@ -216,3 +217,109 @@ function issueItem(number: number) {
     closed_at: null,
   };
 }
+
+describe('GithubGateway.listPipelineRuns', () => {
+  it('lists runs with normalized status', async () => {
+    const { gateway, requests } = makeGithubGateway();
+
+    const page = await gateway.listPipelineRuns(REPO, { status: 'all', limit: 20 });
+
+    expect(page.items.map((run) => [run.id, run.status])).toEqual([
+      ['9105', 'in_progress'],
+      ['9104', 'failure'],
+      ['9103', 'success'],
+      ['9102', 'cancelled'],
+      ['9101', 'failure'],
+    ]);
+    expect(page.hasMore).toBe(false);
+    expect(requests[0]?.pathname).toBe(`${API}/actions/runs`);
+    expect(Object.fromEntries(requests[0]?.searchParams ?? [])).toEqual({ per_page: '20' });
+  });
+
+  it('passes branch and status filters and keeps only matching runs', async () => {
+    const { gateway, requests } = makeGithubGateway();
+
+    const page = await gateway.listPipelineRuns(REPO, {
+      branch: 'main',
+      status: 'failure',
+      limit: 10,
+    });
+
+    expect(Object.fromEntries(requests[0]?.searchParams ?? [])).toEqual({
+      branch: 'main',
+      status: 'failure',
+      per_page: '10',
+    });
+    // The fake ignores the filter; the gateway still drops non-matching runs.
+    expect(page.items.every((run) => run.status === 'failure')).toBe(true);
+  });
+
+  it('respects the limit', async () => {
+    const { gateway } = makeGithubGateway();
+
+    const page = await gateway.listPipelineRuns(REPO, { status: 'all', limit: 2 });
+
+    expect(page.items).toHaveLength(2);
+    expect(page.hasMore).toBe(true);
+  });
+});
+
+describe('GithubGateway.getPipelineFailure', () => {
+  it('summarizes failed jobs with a redacted log excerpt', async () => {
+    const { gateway, requests } = makeGithubGateway();
+
+    const failure = await gateway.getPipelineFailure(REPO, '9104');
+
+    expect(failure.run).toMatchObject({ id: '9104', status: 'failure', branch: 'main' });
+    expect(failure.failedJobs).toHaveLength(1);
+    const [job] = failure.failedJobs;
+    expect(job).toMatchObject({
+      name: 'test (node 24)',
+      url: 'https://github.com/acme/widgets/actions/runs/9104/job/70002',
+      failedSteps: ['Run tests'],
+    });
+    expect(job?.log).toContain('AssertionError: expected 2 calls, received 3');
+    expect(job?.log).toContain('##[error]Process completed with exit code 1.');
+    expect(job?.log).toContain(`Bearer ${REDACTED}`);
+    expect(job?.log).not.toContain(LOG_FIXTURE_TOKEN);
+    expect(job?.log).not.toContain('ghp_');
+    expect(job?.log.split('\n').length).toBeLessThanOrEqual(60);
+    expect(job?.log.length).toBeLessThanOrEqual(4000);
+    expect(Object.fromEntries(requests[1]?.searchParams ?? [])).toEqual({
+      filter: 'latest',
+      per_page: '100',
+    });
+    expect(requests.at(-1)?.pathname).toBe(`${API}/actions/jobs/70002/logs`);
+  });
+
+  it('returns no failed jobs, without fetching them, for a run that did not fail', async () => {
+    const { gateway, requests } = makeGithubGateway();
+
+    const failure = await gateway.getPipelineFailure(REPO, '9103');
+
+    expect(failure.run.status).toBe('success');
+    expect(failure.failedJobs).toEqual([]);
+    expect(requests).toHaveLength(1);
+  });
+
+  it('keeps the summary when a job log is no longer available', async () => {
+    const { gateway } = makeGithubGateway({
+      ...GITHUB_ROUTES,
+      [`${API}/actions/jobs/70002/logs`]: { status: 404 },
+    });
+
+    const failure = await gateway.getPipelineFailure(REPO, '9104');
+
+    expect(failure.failedJobs[0]?.log).toMatch(/log unavailable/);
+  });
+
+  it('maps an unknown run to NOT_FOUND and a non-numeric id to VALIDATION_ERROR', async () => {
+    const { gateway, requests } = makeGithubGateway();
+
+    expect((await domainError(gateway.getPipelineFailure(REPO, '1'))).code).toBe('NOT_FOUND');
+    expect((await domainError(gateway.getPipelineFailure(REPO, '../x'))).code).toBe(
+      'VALIDATION_ERROR',
+    );
+    expect(requests).toHaveLength(1);
+  });
+});

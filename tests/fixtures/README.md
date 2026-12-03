@@ -22,5 +22,6 @@ Formato: API REST v3, header `X-GitHub-Api-Version: 2022-11-28`. Os arquivos for
 | `check-runs.json` | `GET /repos/{owner}/{repo}/commits/{sha}/check-runs` | `build` ok, `test` com falha, `lint` ignorado |
 | `commit-status.json` | `GET /repos/{owner}/{repo}/commits/{sha}/status` | status combinado `success` com 1 contexto |
 | `workflow-runs.json` | `GET /repos/{owner}/{repo}/actions/runs` | em andamento, falha, sucesso, cancelado e `timed_out` |
+| `run-9104.json`, `run-9103.json` | `GET /repos/{owner}/{repo}/actions/runs/{run_id}` | um run com falha e um com sucesso |
 | `run-9104-jobs.json` | `GET /repos/{owner}/{repo}/actions/runs/9104/jobs` | um job com `conclusion: failure` e a etapa que falhou |
 | `job-70002.log` | `GET /repos/{owner}/{repo}/actions/jobs/70002/logs` (redirect para o texto) | log com falha de teste e token falso `ghp_…` |

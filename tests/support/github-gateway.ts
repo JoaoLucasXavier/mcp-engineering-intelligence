@@ -16,7 +16,15 @@ export const GITHUB_ROUTES: Record<string, Route> = {
   [`${API}/pulls/42/reviews`]: 'github/pull-42-reviews.json',
   [`${API}/commits/${SHA}/check-runs`]: 'github/check-runs.json',
   [`${API}/commits/${SHA}/status`]: 'github/commit-status.json',
+  [`${API}/actions/runs`]: 'github/workflow-runs.json',
+  [`${API}/actions/runs/9104`]: 'github/run-9104.json',
+  [`${API}/actions/runs/9103`]: 'github/run-9103.json',
+  [`${API}/actions/runs/9104/jobs`]: 'github/run-9104-jobs.json',
+  [`${API}/actions/jobs/70002/logs`]: 'github/job-70002.log',
 };
+
+/** The fake token written in the job log fixture. */
+export const LOG_FIXTURE_TOKEN = 'ghp_FAKEfakeFAKEfakeFAKEfakeFAKEfake0003';
 
 export function makeGithubGateway(routes: Record<string, Route> = GITHUB_ROUTES) {
   const fake = fixtureFetch(routes);
