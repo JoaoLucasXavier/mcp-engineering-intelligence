@@ -6,7 +6,7 @@
 
 ---
 
-- [ ] **T4.1 — Port `CodeHostGateway` e `GatewayRegistry`**
+- [x] **T4.1 — Port `CodeHostGateway` e `GatewayRegistry`**
   - **Objetivo:** contrato único que os três adapters implementam.
   - **Arquivos:** `src/application/ports.ts`.
   - **Spec:** 01-architecture §3.

@@ -2,14 +2,93 @@
 // implements them; application/ never imports infrastructure/ directly.
 import type {
   Issue,
+  IssueState,
+  Page,
+  PipelineFailure,
   PipelineRun,
+  PipelineStatus,
+  Provider,
+  PullRequest,
   PullRequestDetails,
   RepositorySnapshot,
   SyncRun,
   SyncScope,
 } from '../domain/entities.js';
-import type { ErrorCode } from '../domain/errors.js';
+import { DomainError, type ErrorCode } from '../domain/errors.js';
 import type { RepositoryRef } from '../domain/repository-ref.js';
+
+export interface IssueFilter {
+  state: IssueState | 'all';
+  /** Every label must be present (AND). */
+  labels: readonly string[];
+  /** Login/username; `'none'` means no assignee. Omitted: any. */
+  assignee?: string;
+  /** Only issues updated at or after this ISO-8601 UTC time. */
+  updatedSince?: string;
+  /** Maximum items returned. */
+  limit: number;
+}
+
+export interface PullRequestFilter {
+  state: 'open' | 'closed' | 'all';
+  /** Only PRs targeting this branch. */
+  targetBranch?: string;
+  limit: number;
+}
+
+export interface PipelineFilter {
+  branch?: string;
+  status: PipelineStatus | 'all';
+  limit: number;
+}
+
+export interface RepositoryInfo {
+  defaultBranch: string;
+  webUrl: string;
+}
+
+/** Cumulative HTTP usage of a gateway, read before and after a sync to record its cost. */
+export interface GatewayUsage {
+  apiCalls: number;
+  /** Last value the provider reported; null when it never sent one. */
+  rateLimitRemaining: number | null;
+}
+
+/**
+ * Read-only access to a code host (01-architecture §3). One adapter per
+ * provider; all of them return provider-neutral, sanitized domain values and
+ * throw `DomainError` (NOT_FOUND, AUTH_ERROR, RATE_LIMITED, TIMEOUT,
+ * UPSTREAM_ERROR, CAPABILITY_NOT_SUPPORTED).
+ */
+export interface CodeHostGateway {
+  readonly provider: Provider;
+  listIssues(repo: RepositoryRef, filter: IssueFilter): Promise<Page<Issue>>;
+  listPullRequests(repo: RepositoryRef, filter: PullRequestFilter): Promise<Page<PullRequest>>;
+  getPullRequest(repo: RepositoryRef, number: number): Promise<PullRequestDetails>;
+  listPipelineRuns(repo: RepositoryRef, filter: PipelineFilter): Promise<Page<PipelineRun>>;
+  getPipelineFailure(repo: RepositoryRef, runId: string): Promise<PipelineFailure>;
+  /** Default branch and web URL; the branch is used when a caller does not name one. */
+  getRepository(repo: RepositoryRef): Promise<RepositoryInfo>;
+  usage(): GatewayUsage;
+}
+
+/** Picks the adapter by `RepositoryRef.provider`. Only providers with a token are registered. */
+export class GatewayRegistry {
+  private readonly gateways: ReadonlyMap<Provider, CodeHostGateway>;
+
+  constructor(gateways: readonly CodeHostGateway[]) {
+    this.gateways = new Map(gateways.map((gateway) => [gateway.provider, gateway]));
+  }
+
+  /** Throws AUTH_ERROR when the provider has no configured gateway (no token). */
+  get(provider: Provider): CodeHostGateway {
+    const gateway = this.gateways.get(provider);
+    if (gateway !== undefined) return gateway;
+    throw new DomainError('AUTH_ERROR', `Provider '${provider}' is not configured.`, {
+      hint: `Set ${provider.toUpperCase()}_TOKEN in the server environment and restart it.`,
+    });
+  }
+}
 
 /** Source of the current time, so ages and staleness are deterministic in tests. */
 export interface Clock {
