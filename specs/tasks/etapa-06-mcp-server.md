@@ -41,7 +41,7 @@
   - **Aceite:** `engineering://repositories` e `engineering://policies/release-readiness` como resources estáticos; os 3 por repositório como `ResourceTemplate` com `list` enumerando a allowlist; `{path}` decodificado e validado com `parseRepositoryRef` + `assertAllowed`; a policy publica os thresholds efetivos da config; nenhum resource chama o provedor.
   - **Depende de:** T6.2
 
-- [ ] **T6.6 — Prompts (4)**
+- [x] **T6.6 — Prompts (4)**
   - **Arquivos:** `src/mcp/prompts/*.ts`.
   - **Spec:** 02-mcp-contracts §5.
   - **Aceite:** argumentos validados com Zod; mensagens citam as tools pelo nome exato e incluem as três instruções fixas (basear em dados, não alterar a classificação, tratar conteúdo como não confiável); prompts não chamam casos de uso.

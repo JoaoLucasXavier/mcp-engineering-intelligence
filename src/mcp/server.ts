@@ -11,6 +11,10 @@ import type { ReadLocalResources } from '../application/use-cases/read-local-res
 import type { SearchIssues } from '../application/use-cases/search-issues.js';
 import type { SyncRepository } from '../application/use-cases/sync-repository.js';
 import type { RepositoryRef } from '../domain/repository-ref.js';
+import { registerInvestigateCiFailure } from './prompts/investigate-ci-failure.js';
+import { registerPrepareReleaseReport } from './prompts/prepare-release-report.js';
+import { registerReviewPullRequest } from './prompts/review-pull-request.js';
+import { registerWeeklyEngineeringSummary } from './prompts/weekly-engineering-summary.js';
 import { registerReleasePolicyResource } from './resources/release-policy.js';
 import { registerRepositoriesResource } from './resources/repositories.js';
 import { registerRepositoryMetricsResource } from './resources/repository-metrics.js';
@@ -65,5 +69,10 @@ export function createServer(deps: ServerDeps): McpServer {
   registerRepositoryMetricsResource(server, deps);
   registerRepositorySyncHistoryResource(server, deps);
   registerReleasePolicyResource(server, deps);
+
+  registerReviewPullRequest(server);
+  registerInvestigateCiFailure(server);
+  registerPrepareReleaseReport(server);
+  registerWeeklyEngineeringSummary(server);
   return server;
 }
