@@ -38,3 +38,4 @@
   - **Arquivos:** `docs/claude-code-setup.md` (passos e resultado), `.mcp.json.example`.
   - **Aceite:** servidor registrado (`claude mcp add` ou `.mcp.json` com `node dist/index.js` e env); `/mcp` mostra o servidor conectado; cada uma das 7 tools executada ao menos uma vez com sucesso em repositório real; o cenário de demonstração do README executado (issues → PRs → CI → `analyze_release_readiness` → `sync_repository` duas vezes → `get_repository_history` mostrando o diff); problemas encontrados viram tarefas ou ajustes de spec. O token **não** vai no `.mcp.json` commitado (use variável de ambiente do shell).
   - **Depende de:** T7.4
+  - **Status:** roteiro em `docs/claude-code-setup.md` e `.mcp.json.example` prontos (`.mcp.json` local fica no `.gitignore`). Falta a execução manual com token real e o preenchimento da tabela de resultado.

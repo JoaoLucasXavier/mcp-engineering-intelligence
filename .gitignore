@@ -20,8 +20,9 @@ data/*
 .env.*
 !.env.example
 
-# Claude Code personal settings
+# Claude Code personal settings and local MCP registration (keep the example)
 .claude/settings.local.json
+.mcp.json
 
 # Logs and OS/editor files (job log fixtures are test data)
 *.log
