@@ -32,8 +32,8 @@ export interface DateRange {
 
 /** Repository metadata known to the provider; omitted fields keep their stored value. */
 export interface RepositoryDetails {
-  defaultBranch?: string | null;
-  webUrl?: string | null;
+  defaultBranch?: string;
+  webUrl?: string;
 }
 
 /** A synced repository, as listed by `engineering://repositories`. */

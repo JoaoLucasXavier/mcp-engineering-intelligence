@@ -20,7 +20,7 @@
   - **Aceite:** PRAGMAs aplicados e verificados em teste (`foreign_keys = 1`, `journal_mode = wal`); `user_version` incrementado por migration; migration roda em transação (uma migration inválida não deixa o schema pela metade, provado em teste); rodar duas vezes não reaplica nada; `001_init.sql` idêntico à spec.
   - **Depende de:** T1.4
 
-- [ ] **T3.3 — Store: repositórios e sync runs**
+- [x] **T3.3 — Store: repositórios e sync runs**
   - **Objetivo:** registrar repositórios e o ciclo de vida de uma sincronização.
   - **Arquivos:** `src/infrastructure/database/sqlite-store.ts`, `tests/integration/database/sqlite-store.test.ts`.
   - **Spec:** 03-data-model §5 (passos 1, 2, 5 e regra de concorrência).
