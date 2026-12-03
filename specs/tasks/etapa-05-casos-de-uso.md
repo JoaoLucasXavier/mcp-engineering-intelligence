@@ -32,7 +32,7 @@
   - **Aceite:** run que não falhou retorna `failedJobs: []` com indicação clara; erros do gateway propagados como `DomainError`.
   - **Depende de:** T5.1
 
-- [ ] **T5.5 — `SyncRepository`**
+- [x] **T5.5 — `SyncRepository`**
   - **Arquivos:** `src/application/use-cases/sync-repository.ts`, testes.
   - **Spec:** 03-data-model §5; 02-mcp-contracts §3.6.
   - **Aceite:** segue a ordem do fluxo (sync run → busca → `saveSync`); respeita `scope`; `CAPABILITY_NOT_SUPPORTED` em uma coleção gera `status: "partial"` com `warnings`; falha total gera `failed` e registra o erro no store; retorna `diffFromPrevious` usando `diffSnapshots`.

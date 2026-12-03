@@ -174,9 +174,13 @@ Coleta: PRs abertas para `base_branch` (máx. 50, as mais recentes), issues aber
 
 Busca no provedor: issues abertas e atualizadas nos últimos 30 dias (máx. 500), PRs abertas (máx. 200) e os últimos 50 runs. Persiste tudo em uma transação e grava um `repository_snapshot` agregado. Nunca escreve no provedor.
 
-`data`: `{ syncRunId, status: "success"|"partial"|"failed", durationMs, counts: { issues, pullRequests, pipelineRuns }, snapshotId, diffFromPrevious: SnapshotDiff | null }`
+`data`: `{ syncRunId, status: "success"|"partial", durationMs, counts: { issues, pullRequests, pipelineRuns }, snapshotId, diffFromPrevious: SnapshotDiff | null, warnings: [{ collection, code, message }] }`
 
-`partial`: alguma coleção falhou (ex.: `CAPABILITY_NOT_SUPPORTED` para issues). O erro fica em `data.warnings[]` e as demais coleções são persistidas.
+`partial`: alguma coleção falhou com um erro do provedor (ex.: `CAPABILITY_NOT_SUPPORTED` para issues). O erro fica em `data.warnings[]` e as demais coleções são persistidas.
+
+Falha total (todas as coleções do `scope` falharam, ou a gravação falhou): o sync run fica `failed` no histórico, com `error_code`, e a tool devolve o **envelope de erro** com o código da causa (ex.: `RATE_LIMITED`, `retryable: true`). Assim o modelo recebe `retryable` e `hint` em vez de um `status: "failed"` sem contexto.
+
+Métricas do snapshot de uma coleção não buscada (fora do `scope` ou com falha) são copiadas do snapshot anterior, para o histórico não registrar uma queda falsa a zero. Sem snapshot anterior, valem zero.
 
 ### 3.7 `get_repository_history` — leitura, local
 
